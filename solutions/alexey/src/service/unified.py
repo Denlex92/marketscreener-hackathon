@@ -14,8 +14,9 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from pydantic import Field
-from src.common import A,M,DATA,MIN,COLS,CFG,NAMES,valid
-from src.service.app import Batch,Window,Strict,Timestamp,check,reject,create_app as base_app
+from src.common import A,M,DATA,MIN,CFG,NAMES
+from src.service.app import create_app as base_app
+from src.service.adapter import Incoming, Strict, Timestamp, normalize, reject, monitor_window
 from src.service.history import History
 from src.features.builder import build
 from src.extended.constants import TF_MINUTES
@@ -41,6 +42,7 @@ class HistoryInput(Strict):
 
 class Runtime:
     def __init__(self,path,clock,fresh,models,send=None):
+        self.path = path
         self.clock,self.fresh,self.models=clock,fresh,models
         self.queue=Queue(path,send)
         self.queue.flush()
@@ -51,23 +53,13 @@ class Runtime:
 
     def item(self,batch,item):
         pid=str(uuid4())
-        if batch.timeframe!="1m" or batch.lookbackSteps!=64 or batch.featureColumns!=COLS:
-            return reject("SCHEMA",pid)
-        if item.get("state")=="WARMUP":
-            return reject("WARMUP",pid)
-        if "points" in item and "pointCount" not in item:
-            item=item.copy()
-            item["pointCount"]=item.pop("points")
-        try:
-            w=Window.model_validate(item)
-            problem=check(w,batch.generatedAt,self.clock(),self.fresh)
-            if problem:
-                return reject(problem,pid)
-            x=np.asarray(w.features,dtype="float64")
-            if not valid(x).all():
-                return reject("INVALID_DATA",pid)
-        except (ValueError,TypeError,OverflowError):
-            return reject("INVALID_DATA",pid)
+        w, skipped, limit = normalize(batch, item, pid, self.clock(), self.fresh, alias=True)
+        if skipped:
+            return skipped
+        issue = monitor_window(batch, w, self.path, self.clock())
+        if issue:
+            return reject(issue, pid)
+        x = np.asarray(w.features, dtype="float64")
         sym,end=w.symbol,w.windowEndTimestamp
         close=end+MIN
         def identity(task,tf,at,model):
@@ -141,7 +133,7 @@ class Runtime:
             emit("decision","decision","1m",end,fusion,x[-1,4],ruleCode=rule,
                  inputs={"direction":self.models[PRIMARY]["version"],"turn":self.models["turn-1m"]["version"],
                          "closedAt":close,"higher":used,"activeColumns":dec["cols"]})
-        if self.clock()-close>self.fresh:
+        if self.clock()-close>limit:
             return reject("STALE",pid)
         self.queue.enqueue(outputs)
         self.queue.flush()
@@ -202,7 +194,7 @@ def create_app(db=None,clock=lambda:time.time_ns()//1000000,backup=None,send=Non
             return JSONResponse({"reason":"INVALID_HISTORY_OR_CONFLICT"},422)
 
     @app.post("/v1/windows")
-    def windows(batch:Batch):
+    def windows(batch:Incoming):
         if not engine:
             return JSONResponse(reject("MISSING_OR_INCOMPATIBLE_RELEASE",str(uuid4())),503)
         results=[]
@@ -214,6 +206,8 @@ def create_app(db=None,clock=lambda:time.time_ns()//1000000,backup=None,send=Non
                 except (ValueError,ArithmeticError,sqlite3.Error,TypeError,RuntimeError):
                     r=reject("PROCESSING_FAILED",str(uuid4()))
                 results.append(r)
+                if "sourceReason" in r:
+                    engine.stats["warmup_" + r["sourceReason"]] += 1
                 engine.stats[r.get("reason",r["status"])]+=1
                 log.info(json.dumps(dict(processingId=r["processingId"],status=r["status"],reason=r.get("reason"),
                                          ms=round((time.perf_counter()-started)*1000,2))))

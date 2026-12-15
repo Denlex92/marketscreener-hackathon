@@ -10,16 +10,16 @@ from patterns import patterns,NAMES
 from src.common import NAMES as LABELS,COLS
 from src.features.builder import build,NAMES as CORE
 from src.models.core import choose
-from src.service.app import Batch,Window,check
+from pydantic import TypeAdapter
+from src.service.adapter import Incoming, normalize
 
 def predict(body,now):
-    b=Batch.model_validate(body)
+    b=TypeAdapter(Incoming).validate_python(body)
     if (b.timeframe,b.featureColumns,b.lookbackSteps)!=("1m",COLS,64) or len(b.items)!=1:
         raise ValueError("one 1m window required")
-    w=Window.model_validate(b.items[0])
-    problem=check(w,b.generatedAt,now,90000)
+    w,problem,_=normalize(b,b.items[0],"local",now,90000)
     if problem:
-        raise ValueError(problem)
+        raise ValueError(problem["reason"])
     lock=read(LAB/"locked.json")
     name=lock["selected"]
     if name=="base":
