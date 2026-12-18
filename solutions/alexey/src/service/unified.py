@@ -19,6 +19,8 @@ from src.service.app import create_app as base_app
 from src.service.adapter import Incoming, Strict, Timestamp, normalize, reject, monitor_window
 from src.service.history import History
 from src.features.builder import build
+from src.models.core import choose
+from src import turn_now
 from src.extended.constants import TF_MINUTES
 from src.extended.models import PRIMARY,BACKUP,release,probability,classify,names
 from src.extended.features import build_features,build_turn_features
@@ -73,7 +75,7 @@ class Runtime:
         def emit(model_key,task,tf,at,features,last,**extra):
             b=self.models[model_key]
             p=probability(b,features)
-            code=int(classify(model_key,p,b.get("tau",b.get("weight")))[0])
+            code=int(choose(p,b["weight"])[0] if model_key=="turn-now" else classify(model_key,p,b.get("tau",b.get("weight")))[0])
             labels=names(model_key)
             obj=identity(task,tf,at,b)
             confidence=float(p[0,code+1])
@@ -91,6 +93,14 @@ class Runtime:
             ix=self.models[BACKUP]["main_indices"]
             f=f[:,ix]
         a=emit(self.primary,"direction","1m",end,f,x[-1,4])
+        if "turn-now" in self.models:
+            emit("turn-now","turn","1m",end,turn_now.inputs(x),x[-1,4],
+                 event_timestamp=end,label_available_timestamp=close+3*MIN)
+            state,turn=outputs
+            for message in outputs:
+                message.update(model_version=message["modelVersion"],feature_schema_version="ohlcv-pair-v1")
+            state.update(predicted_turn_state=state["label"],state_probabilities=state["probabilities"])
+            turn.update(predicted_turn_event=turn["label"],event_probabilities=turn["probabilities"])
         # Optional diagnostic only. Never used as a decision input.
         prev=self.queue.find(key(identity("direction","1m",end-MIN,self.models[self.primary])))
         outputs[0]["smoothedCode"]=(prev[0]["smoothedCode"] if prev and outputs[0]["confidence"]<.4
@@ -140,10 +150,17 @@ class Runtime:
         status=[self.queue.find(m["idempotencyKey"])[1] for m in outputs]
         if any(s!="sent" for s in status):
             return dict(**reject("DELIVERY_FAILED",pid),delivery=status)
-        return dict(status="OK",processingId=pid,results=outputs,timeframes=states)
+        response=dict(status="OK",processingId=pid,results=outputs,timeframes=states)
+        if "turn-now" in self.models:
+            response.update(symbol=sym,timeframe="1m",windowEndTimestamp=end,
+                predicted_turn_state=state["label"],state_probabilities=state["probabilities"],
+                predicted_turn_event=turn["label"],event_probabilities=turn["probabilities"],
+                feature_schema_version="ohlcv-pair-v1",
+                model_version=dict(state=state["modelVersion"],event=turn["modelVersion"]))
+        return response
 
 
-def create_app(db=None,clock=lambda:time.time_ns()//1000000,backup=None,send=None,directory=None):
+def create_app(db=None,clock=lambda:time.time_ns()//1000000,backup=None,send=None,directory=None,current_turn=False):
     path=Path(db or os.getenv("MS_DB",DATA/"shadow.sqlite"))
     folder=Path(directory or os.getenv("MS_ARTIFACTS",A))
     mode=os.getenv("MS_DIRECTION_FEATURE_SET","all")
@@ -157,6 +174,12 @@ def create_app(db=None,clock=lambda:time.time_ns()//1000000,backup=None,send=Non
     engine=None
     try:
         models=release(folder,M,backup)
+        if current_turn:
+            if not backup:
+                raise ValueError("Current turn profile needs OHLCV state")
+            estimator,meta=turn_now.load(folder)
+            models["turn-now"]=dict(model=estimator,cols=list(range(len(meta["features"]))),
+                                    weight=meta["weight"],version=meta["version"])
         if send is None and os.getenv("MS_TRANSPORT","local")=="loopback":
             send=loopback
         engine=Runtime(path,clock,int(os.getenv("MS_FRESH_MS","90000")),models,send)

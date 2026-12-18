@@ -1,5 +1,7 @@
 """MarketScreener DS and legacy inputs share the same validated internal window."""
 from typing import Annotated, Literal
+from datetime import datetime
+from pydantic import field_validator
 
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -37,6 +39,16 @@ class Window(Strict):
 
 class DSBatch(Batch):
     contractVersion: Literal["model-window-64x6-v1"]
+    @field_validator("generatedAt", mode="before")
+    @classmethod
+    def timestamp(cls,value):
+        if isinstance(value,str):
+            dt=datetime.fromisoformat(value)
+            if dt.tzinfo is None:
+                raise ValueError("Missing timezone")
+            return round(dt.timestamp()*1000)
+        return value
+
     # readyOnly may filter out all instruments.
     items: list[dict] = Field(max_length=256)
 
@@ -44,7 +56,15 @@ class DSBatch(Batch):
 Incoming = DSBatch | Batch
 
 
+class Provenance(Strict):
+    observationMode: Literal["observed"]
+    rdVersion: Literal["rd-minute-close-v1"]
+    availableAt: Timestamp
+    receivedAt: Timestamp | None = None
+    computedAt: Timestamp | None = None
+
 class Ready(Strict):
+    rdProvenance: list[Provenance] | None = None
     symbol: str = Field(min_length=1, max_length=64, pattern=r"^\S+$")
     state: Literal["READY"]
     reason: None
@@ -86,7 +106,7 @@ def normalize(batch, item, pid, now, freshness, alias=False):
     """Keep row-level failures local to the instrument, including mixed batches."""
     ds = isinstance(batch, DSBatch)
     # check() measures from close. DS age is measured from the final row timestamp.
-    limit = 14 * MIN if ds else freshness
+    limit = (min(freshness,14 * MIN) if "rdProvenance" in item else 14 * MIN) if ds else freshness
 
     def stop(code):
         return None, reject(code, pid), limit
@@ -107,9 +127,21 @@ def normalize(batch, item, pid, now, freshness, alias=False):
                 return stop("SHAPE")
             if row.windowEndTimestamp - row.windowStartTimestamp != 63 * MIN:
                 return stop("GAP_OR_DUPLICATE")
+            if "rdProvenance" in item:
+                if not row.rdProvenance or len(row.rdProvenance)!=64:
+                    return stop("INVALID_PROVENANCE")
+                if any(not row.windowStartTimestamp+(j+1)*MIN<=p.availableAt<=batch.generatedAt
+                       for j,p in enumerate(row.rdProvenance)):
+                    return stop("INVALID_PROVENANCE")
+                for p in row.rdProvenance:
+                    if p.receivedAt is not None and p.receivedAt>p.availableAt:
+                        return stop("INVALID_PROVENANCE")
+                    if p.computedAt is not None and (p.computedAt>p.availableAt or
+                            p.receivedAt is not None and p.computedAt<p.receivedAt):
+                        return stop("INVALID_PROVENANCE")
             # READY guarantees continuity upstream. Boundaries alone cannot prove it.
             w = Window(
-                **row.model_dump(exclude={"pointsCollected", "expectedPoints"}),
+                **row.model_dump(exclude={"pointsCollected", "expectedPoints", "rdProvenance"}),
                 pointCount=64, pointSymbols=[row.symbol] * 64, closed=[True] * 64,
                 timestamps=[row.windowStartTimestamp + i * MIN for i in range(64)]
             )

@@ -22,6 +22,9 @@ Invoke-ProjectModule src.extended.train
 Invoke-ProjectModule src.extended.evaluate
 Invoke-ProjectModule src.extended.verify
 Invoke-ProjectModule src.extended.chart
+Invoke-ProjectModule src.turn_now
+Invoke-ProjectModule deployment.verify_state
+Invoke-ProjectModule deployment.check_submission
 Invoke-ProjectModule pytest @("-q")
 Invoke-ProjectModule src.showcase
 Invoke-ProjectModule deployment.check_http

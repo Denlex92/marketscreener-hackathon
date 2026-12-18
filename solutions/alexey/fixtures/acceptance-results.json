@@ -1,0 +1,115 @@
+{
+  "ok": {
+    "status": "OK",
+    "processingId": "6d31745f-0318-41fb-8711-67e91fa4a0c5",
+    "results": [
+      {
+        "symbol": "DEMO",
+        "timeframe": "1m",
+        "kind": "direction",
+        "windowEndTimestamp": 1790902740000,
+        "modelVersion": "direction-1m-no_rd-v2-007e02596c",
+        "schemaVersion": "ms.result.v2",
+        "status": "OK",
+        "processingId": "6d31745f-0318-41fb-8711-67e91fa4a0c5",
+        "windowClosedAt": 1790902800000,
+        "createdAt": 1790902810000,
+        "code": 0,
+        "label": "NEUTRAL",
+        "confidence": 0.9788003578987379,
+        "lowConfidence": false,
+        "probabilities": {
+          "SELL_HOLD": 0.010406977839432707,
+          "NEUTRAL": 0.9788003578987379,
+          "BUY_HOLD": 0.010792664261829432
+        },
+        "lastClose": 100.64,
+        "idempotencyKey": "fb63f91fcf822bdb75beeb6fe47004a6dd3a776e1811b24c7538500d823c3449",
+        "model_version": "direction-1m-no_rd-v2-007e02596c",
+        "feature_schema_version": "ohlcv-pair-v1",
+        "predicted_turn_state": "NEUTRAL",
+        "state_probabilities": {
+          "SELL_HOLD": 0.010406977839432707,
+          "NEUTRAL": 0.9788003578987379,
+          "BUY_HOLD": 0.010792664261829432
+        },
+        "smoothedCode": 0
+      },
+      {
+        "symbol": "DEMO",
+        "timeframe": "1m",
+        "kind": "turn",
+        "windowEndTimestamp": 1790902740000,
+        "modelVersion": "turn-now-v1",
+        "schemaVersion": "ms.result.v2",
+        "status": "OK",
+        "processingId": "6d31745f-0318-41fb-8711-67e91fa4a0c5",
+        "windowClosedAt": 1790902800000,
+        "createdAt": 1790902810000,
+        "code": 0,
+        "label": "NO_TURN",
+        "confidence": 0.7503110732056604,
+        "lowConfidence": false,
+        "probabilities": {
+          "TURN_DOWN": 0.2494721332020039,
+          "NO_TURN": 0.7503110732056604,
+          "TURN_UP": 0.00021679359233579357
+        },
+        "lastClose": 100.64,
+        "event_timestamp": 1790902740000,
+        "label_available_timestamp": 1790902980000,
+        "idempotencyKey": "b618dba2e1aeb99c45ba31e167e7b9fcbfab87bbca78373d68733b4b13b6be6f",
+        "model_version": "turn-now-v1",
+        "feature_schema_version": "ohlcv-pair-v1",
+        "predicted_turn_event": "NO_TURN",
+        "event_probabilities": {
+          "TURN_DOWN": 0.2494721332020039,
+          "NO_TURN": 0.7503110732056604,
+          "TURN_UP": 0.00021679359233579357
+        }
+      }
+    ],
+    "timeframes": {},
+    "symbol": "DEMO",
+    "timeframe": "1m",
+    "windowEndTimestamp": 1790902740000,
+    "predicted_turn_state": "NEUTRAL",
+    "state_probabilities": {
+      "SELL_HOLD": 0.010406977839432707,
+      "NEUTRAL": 0.9788003578987379,
+      "BUY_HOLD": 0.010792664261829432
+    },
+    "predicted_turn_event": "NO_TURN",
+    "event_probabilities": {
+      "TURN_DOWN": 0.2494721332020039,
+      "NO_TURN": 0.7503110732056604,
+      "TURN_UP": 0.00021679359233579357
+    },
+    "feature_schema_version": "ohlcv-pair-v1",
+    "model_version": {
+      "state": "direction-1m-no_rd-v2-007e02596c",
+      "event": "turn-now-v1"
+    }
+  },
+  "warmup": {
+    "status": "SKIPPED",
+    "reason": "WARMUP",
+    "processingId": "c97a91c4-d2c8-4000-b3bb-3c3d92829940",
+    "sourceReason": "gap_detected"
+  },
+  "invalid": {
+    "status": "SKIPPED",
+    "reason": "SHAPE",
+    "processingId": "6d3a4b8b-69e3-461c-9dd7-d7be0d56baf5"
+  },
+  "stale": {
+    "status": "SKIPPED",
+    "reason": "STALE",
+    "processingId": "f015a2db-626f-48cf-b214-d7ecf5c8edab"
+  },
+  "duplicate": {
+    "status": "SKIPPED",
+    "reason": "DUPLICATE",
+    "processingId": "6d31745f-0318-41fb-8711-67e91fa4a0c5"
+  }
+}

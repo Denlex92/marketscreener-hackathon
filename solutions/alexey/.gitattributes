@@ -5,3 +5,6 @@
 manifests/*.json -text
 reports/*.json -text
 fixtures/*.json -text
+
+src/turn_now.py -text
+configs/acceptance.md -text whitespace=cr-at-eol
