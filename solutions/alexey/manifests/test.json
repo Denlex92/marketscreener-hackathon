@@ -1,0 +1,25 @@
+{
+  "rows": 1361501,
+  "eligible": 1308962,
+  "excluded": 52539,
+  "coverage": 0.9614109721549966,
+  "distribution": {
+    "SELL_HOLD": 157984,
+    "NEUTRAL": 996248,
+    "BUY_HOLD": 154730
+  },
+  "samples_sha256": {
+    "symbol": "16957b1d806625b4f30e8cf5d134e905397dd81593ceeee297fb7b24040cbe4e",
+    "timestamp": "58e680259c74e097b7deccdfa371f941006eeae98014fd12bab89b506663876c",
+    "X": "4c6c9337247fd7ba75fcb9007b4342650c854d775cc6870b7bc0240b4512ae28",
+    "y": "29f534261cf498b08c7f896437f71554033b801818fdb353971de8915f9e1e42"
+  },
+  "dataset_sha256": "cd7e96609c95365b4f229ad2359047670d21648f0b9d69ca313d3515edb9c703",
+  "config_sha256": "d8e76b1dbbe5e403f51564c60ab828b7fa298c6056848ec30c2ae8ef36a18e00",
+  "sources": {
+    "src/data/prepare.py": "64c1a6d44cc3505fdab0caae092e3372b110727e461d110fa8fdea1393f9255e",
+    "src/labels/direction.py": "4685f46454b35f7a174a4fa0f37726dc4dead8dd7dcd5177c0c5d1df2a631b75",
+    "src/features/builder.py": "b7b8f15f9ad3c9b5f550ca9fa79c4874b4c6f8457870cb8f422acdd7ed900b51",
+    "src/common.py": "7b2a79e5c0ab7c0a01ade4e7df89298f655918b25394063b294cb10c6ebd93b4"
+  }
+}

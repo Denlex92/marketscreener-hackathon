@@ -1,0 +1,20 @@
+{
+  "version": "labels-v1",
+  "classes": {
+    "-1": "SELL_HOLD",
+    "0": "NEUTRAL",
+    "1": "BUY_HOLD"
+  },
+  "horizon": 10,
+  "deadband": 0.002,
+  "min_hits": 7,
+  "condition": "strict crossings vs close[t], including t+H; otherwise 0",
+  "available": "timestamp[t]+(H+1)*60000 ms, open timestamps",
+  "eligibility": "64+10 valid consecutive minutes of one symbol and split; no imputation",
+  "utc_half_open": [
+    "2026-10-01",
+    "2026-10-20",
+    "2026-10-24",
+    "2026-10-28"
+  ]
+}

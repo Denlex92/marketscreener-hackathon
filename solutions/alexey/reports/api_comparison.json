@@ -1,0 +1,218 @@
+{
+  "state_no_rd": {
+    "n": 934,
+    "per_class": {
+      "SELL_HOLD": {
+        "precision": 0.2272,
+        "recall": 0.522,
+        "f1": 0.3166,
+        "support": 205
+      },
+      "NEUTRAL": {
+        "precision": 0.6667,
+        "recall": 0.1262,
+        "f1": 0.2122,
+        "support": 539
+      },
+      "BUY_HOLD": {
+        "precision": 0.1745,
+        "recall": 0.3316,
+        "f1": 0.2287,
+        "support": 190
+      }
+    },
+    "macro_f1": 0.2525,
+    "accuracy": 0.2548,
+    "confusion_matrix": {
+      "labels": [
+        "SELL_HOLD",
+        "NEUTRAL",
+        "BUY_HOLD"
+      ],
+      "rows_true_cols_pred": [
+        [
+          107,
+          8,
+          90
+        ],
+        [
+          263,
+          68,
+          208
+        ],
+        [
+          101,
+          26,
+          63
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "SELL_HOLD": 471,
+      "NEUTRAL": 102,
+      "BUY_HOLD": 361
+    }
+  },
+  "state_with_rd": {
+    "n": 934,
+    "per_class": {
+      "SELL_HOLD": {
+        "precision": 0.2228,
+        "recall": 0.4293,
+        "f1": 0.2933,
+        "support": 205
+      },
+      "NEUTRAL": {
+        "precision": 0.609,
+        "recall": 0.1503,
+        "f1": 0.2411,
+        "support": 539
+      },
+      "BUY_HOLD": {
+        "precision": 0.165,
+        "recall": 0.3526,
+        "f1": 0.2248,
+        "support": 190
+      }
+    },
+    "macro_f1": 0.2531,
+    "accuracy": 0.2527,
+    "confusion_matrix": {
+      "labels": [
+        "SELL_HOLD",
+        "NEUTRAL",
+        "BUY_HOLD"
+      ],
+      "rows_true_cols_pred": [
+        [
+          88,
+          20,
+          97
+        ],
+        [
+          216,
+          81,
+          242
+        ],
+        [
+          91,
+          32,
+          67
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "SELL_HOLD": 395,
+      "NEUTRAL": 133,
+      "BUY_HOLD": 406
+    }
+  },
+  "rule": {
+    "n": 934,
+    "per_class": {
+      "SELL_HOLD": {
+        "precision": 0.237,
+        "recall": 0.4683,
+        "f1": 0.3148,
+        "support": 205
+      },
+      "NEUTRAL": {
+        "precision": 0.6154,
+        "recall": 0.2226,
+        "f1": 0.327,
+        "support": 539
+      },
+      "BUY_HOLD": {
+        "precision": 0.1587,
+        "recall": 0.2789,
+        "f1": 0.2023,
+        "support": 190
+      }
+    },
+    "macro_f1": 0.2813,
+    "accuracy": 0.288,
+    "confusion_matrix": {
+      "labels": [
+        "SELL_HOLD",
+        "NEUTRAL",
+        "BUY_HOLD"
+      ],
+      "rows_true_cols_pred": [
+        [
+          96,
+          27,
+          82
+        ],
+        [
+          220,
+          120,
+          199
+        ],
+        [
+          89,
+          48,
+          53
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "SELL_HOLD": 405,
+      "NEUTRAL": 195,
+      "BUY_HOLD": 334
+    }
+  },
+  "majority": {
+    "n": 934,
+    "per_class": {
+      "SELL_HOLD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 205
+      },
+      "NEUTRAL": {
+        "precision": 0.5771,
+        "recall": 1.0,
+        "f1": 0.7318,
+        "support": 539
+      },
+      "BUY_HOLD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 190
+      }
+    },
+    "macro_f1": 0.2439,
+    "accuracy": 0.5771,
+    "confusion_matrix": {
+      "labels": [
+        "SELL_HOLD",
+        "NEUTRAL",
+        "BUY_HOLD"
+      ],
+      "rows_true_cols_pred": [
+        [
+          0,
+          205,
+          0
+        ],
+        [
+          0,
+          539,
+          0
+        ],
+        [
+          0,
+          190,
+          0
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "SELL_HOLD": 0,
+      "NEUTRAL": 934,
+      "BUY_HOLD": 0
+    }
+  }
+}

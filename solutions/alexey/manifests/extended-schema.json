@@ -1,0 +1,181 @@
+{
+  "input": {
+    "feature_version": "feat-v1",
+    "input": {
+      "lookbackSteps": 64,
+      "featureColumns": [
+        "rd_value",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume"
+      ],
+      "order": "rows old -> new; last row = last closed bar",
+      "dtype": "float64, finite"
+    },
+    "direction_features": [
+      "ret_1",
+      "ret_3",
+      "ret_5",
+      "ret_10",
+      "ret_20",
+      "ret_40",
+      "ret_63",
+      "vol_10",
+      "vol_30",
+      "vol_63",
+      "vol_ratio_10_63",
+      "zret_5",
+      "zret_10",
+      "zret_20",
+      "zret_63",
+      "hl_10",
+      "hl_63",
+      "pos_in_range",
+      "dist_max",
+      "dist_min",
+      "up_frac_10",
+      "up_frac_30",
+      "macd",
+      "ema12_slope",
+      "rsi14",
+      "trend_slope_z",
+      "trend_r2",
+      "eff_ratio_20",
+      "eff_ratio_63",
+      "body_last",
+      "body_mean5",
+      "upper_wick5",
+      "lower_wick5",
+      "flat_frac_63",
+      "rd_last",
+      "rd_d1",
+      "rd_d5",
+      "rd_d20",
+      "rd_z",
+      "rd_slope",
+      "rd_r2",
+      "rd_range",
+      "lv_last_rel",
+      "lv_10_rel",
+      "v_z",
+      "zero_vol_frac",
+      "signed_vol_10",
+      "rule_dir_z"
+    ],
+    "turn_extra_features": [
+      "t_is_max4",
+      "t_is_min4",
+      "t_left_up_z",
+      "t_left_dn_z",
+      "t_drop_z",
+      "t_rise_z",
+      "t_bar_ret_z",
+      "t_prev_bar_ret_z",
+      "t_hl_rel"
+    ],
+    "normalization": "none fitted: all features are scale-free transforms computed inside the window (log-returns, ratios, z-scores within window); tree model needs no scaler",
+    "causality": "each feature uses only rows of the window ending at the prediction bar"
+  },
+  "direction_htf": {
+    "name": "direction-state",
+    "version": "dir-label-v1",
+    "classes": {
+      "-1": "SELL_HOLD",
+      "0": "NEUTRAL",
+      "1": "BUY_HOLD"
+    },
+    "inputs": [
+      "close"
+    ],
+    "excluded_inputs": [
+      "signal_barrier"
+    ],
+    "params": {
+      "H": 10,
+      "vol_lookback": 60,
+      "deadband_z": 0.5,
+      "consistency": 0.6,
+      "sigma_floor": 0.0001
+    },
+    "rule": "z=(log c[t+H]-log c[t])/(sigma_t*sqrt(H)), sigma_t=max(std(1-bar log-returns over vol_lookback bars ending at t), sigma_floor); BUY_HOLD if z>deadband_z and share(c[t+1..t+H]>c[t])>=consistency; SELL_HOLD symmetric; else NEUTRAL",
+    "event_time": "close of bar t (timestamp = bar open, close = ts + 1 bar)",
+    "label_available": "close of bar t+H (ts + (H+1) bars)",
+    "excluded": "bars whose span [t-vol_lookback, t+H] crosses a gap / segment boundary or data edge (NaN label)",
+    "ambiguous": "moves that are large but not consistent (spike then revert) or consistent but small -> NEUTRAL"
+  },
+  "turn": {
+    "name": "turn-detection",
+    "version": "turn-greedy-time-v2",
+    "classes": {
+      "-1": "TURN_DOWN",
+      "0": "NO_TURN",
+      "1": "TURN_UP"
+    },
+    "inputs": [
+      "high",
+      "low",
+      "close"
+    ],
+    "excluded_inputs": [
+      "signal_barrier"
+    ],
+    "params": {
+      "left": 3,
+      "right": 3,
+      "min_separation": 4,
+      "significance_k": 0.65,
+      "scale_lookback": 60,
+      "detect_delay_bars": 1
+    },
+    "rule": "Turn labels (TURN_DOWN=-1, NO_TURN=0, TURN_UP=1). Independent of signal_barrier.\n\nBaseline definition (configurable):\n  7-bar window: candidate t, left bars t-3..t-1, right bars t+1..t+3.\n  top    : high[t] >= max(high[t-3..t+3])  and amplitude_top = min(high[t]-min(low[t-3..t-1]), high[t]-min(low[t+1..t+3]))\n  bottom : low[t]  <= min(low[t-3..t+3])   and amplitude_bot = min(max(high[t-3..t-1])-low[t], max(high[t+1..t+3])-low[t])\n  rolling significance threshold thr_t = k * mean(|c[i]-c[i-3]|) over the `scale_lookback` bars ending at t (past only), k = 0.65\n  a candidate is an event if amplitude >= thr_t  (both sides must move -> a short one-sided pullback is not a turn)\n  bars that are both a significant top and bottom (outside bar) are ambiguous -> excluded (internal UNCERTAIN)\n  accept candidates in chronological order, at least four bars apart within one contiguous segment.\nTiming: the event at t becomes known at close of t+3. Prediction at close of t+1.\n",
+    "event_timestamp": "close of candidate bar t",
+    "label_available_timestamp": "close of bar t+3",
+    "model_prediction_time": "close of bar t+detect_delay_bars (default 1): the model sees the candidate and one confirming bar",
+    "excluded": "ambiguous outside bars (both significant top and bottom) and bars whose span crosses a gap",
+    "internal_states": "UNCERTAIN is not emitted; ambiguous samples are excluded from train/eval with reason 'ambiguous_outside_bar'",
+    "not_a_trade": "a turn event is not a BUY/SELL command; NO_TURN never maps to BUY/SELL"
+  },
+  "decision": {
+    "name": "decision",
+    "version": "decision-label-v1",
+    "classes": {
+      "-1": "SELL",
+      "0": "NO_SIGNAL",
+      "1": "BUY"
+    },
+    "params": {
+      "H": 10,
+      "vol_lookback": 60,
+      "entry_z": 1.0,
+      "max_adverse_z": 0.5,
+      "sigma_floor": 0.0001
+    },
+    "rule": "Decision target (BUY=1, SELL=-1, NO_SIGNAL=0): an 'actionable' move, stricter than the direction state.\n\nBUY  if z_H >= entry_z and the worst adverse excursion (min low over t+1..t+H vs close t) is above -max_adverse_z*sigma*sqrt(H)\nSELL symmetric (max high excursion limited). Otherwise NO_SIGNAL. Built only from OHLC, never from signal_barrier.\nAvailable at close of t+H. Used only for evaluating / fitting the decision layer, never as a feature.\n",
+    "label_available": "close of bar t+H",
+    "excluded_inputs": [
+      "signal_barrier"
+    ]
+  },
+  "fusion_columns": [
+    "dir1m_sell",
+    "dir1m_neutral",
+    "dir1m_buy",
+    "turn1m_down",
+    "turn1m_none",
+    "turn1m_up",
+    "dir5m_sell",
+    "dir5m_neutral",
+    "dir5m_buy",
+    "dir15m_sell",
+    "dir15m_neutral",
+    "dir15m_buy",
+    "dir1h_sell",
+    "dir1h_neutral",
+    "dir1h_buy",
+    "dir5m_age_min",
+    "dir15m_age_min",
+    "dir1h_age_min"
+  ]
+}

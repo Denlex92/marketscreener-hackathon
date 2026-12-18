@@ -1,0 +1,138 @@
+{
+  "mode": "recorded_replay",
+  "first_ms": 1797599929442,
+  "last_ms": 1797620910984,
+  "packets": 184,
+  "windows": 1123,
+  "statuses": {
+    "OK": 1123
+  },
+  "pairs": 1123,
+  "symbols": 12,
+  "execution": {
+    "direction": {
+      "pending_or_unpriced": 12,
+      "no_entry": 2,
+      "closed": 47,
+      "wins": 15,
+      "costs": 7.5107966620394295,
+      "net": -20.244816573815807
+    },
+    "confirmed": {
+      "pending_or_unpriced": 8,
+      "no_entry": 3,
+      "closed": 33,
+      "wins": 12,
+      "costs": 5.27444042205551,
+      "net": -9.317948278259587
+    }
+  },
+  "direction": {
+    "n": 934,
+    "per_class": {
+      "SELL_HOLD": {
+        "precision": 0.2272,
+        "recall": 0.522,
+        "f1": 0.3166,
+        "support": 205
+      },
+      "NEUTRAL": {
+        "precision": 0.6667,
+        "recall": 0.1262,
+        "f1": 0.2122,
+        "support": 539
+      },
+      "BUY_HOLD": {
+        "precision": 0.1745,
+        "recall": 0.3316,
+        "f1": 0.2287,
+        "support": 190
+      }
+    },
+    "macro_f1": 0.2525,
+    "accuracy": 0.2548,
+    "confusion_matrix": {
+      "labels": [
+        "SELL_HOLD",
+        "NEUTRAL",
+        "BUY_HOLD"
+      ],
+      "rows_true_cols_pred": [
+        [
+          107,
+          8,
+          90
+        ],
+        [
+          263,
+          68,
+          208
+        ],
+        [
+          101,
+          26,
+          63
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "SELL_HOLD": 471,
+      "NEUTRAL": 102,
+      "BUY_HOLD": 361
+    }
+  },
+  "turn": {
+    "n": 1056,
+    "per_class": {
+      "TURN_DOWN": {
+        "precision": 0.3864,
+        "recall": 0.6,
+        "f1": 0.47,
+        "support": 85
+      },
+      "NO_TURN": {
+        "precision": 0.9196,
+        "recall": 0.8386,
+        "f1": 0.8772,
+        "support": 886
+      },
+      "TURN_UP": {
+        "precision": 0.431,
+        "recall": 0.5882,
+        "f1": 0.4975,
+        "support": 85
+      }
+    },
+    "macro_f1": 0.6149,
+    "accuracy": 0.7992,
+    "confusion_matrix": {
+      "labels": [
+        "TURN_DOWN",
+        "NO_TURN",
+        "TURN_UP"
+      ],
+      "rows_true_cols_pred": [
+        [
+          51,
+          33,
+          1
+        ],
+        [
+          78,
+          743,
+          65
+        ],
+        [
+          3,
+          32,
+          50
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "TURN_DOWN": 132,
+      "NO_TURN": 808,
+      "TURN_UP": 116
+    }
+  }
+}

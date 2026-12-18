@@ -1,0 +1,106 @@
+{
+  "version": "turn-now-v1",
+  "artifact": "turn-now-v1.joblib",
+  "sha256": "ba4924224cde9a8c54a3f0674b3dd9613d92c786542ef4477d3d2c7696a642fe",
+  "features": [
+    "ret1",
+    "ret5",
+    "ret10",
+    "ret30",
+    "ret63",
+    "abs_ret1",
+    "body",
+    "range",
+    "position",
+    "log_volume",
+    "volume_change",
+    "ret2",
+    "prev_ret",
+    "ret3",
+    "price_mean_gap_5",
+    "volatility_5",
+    "abs_move_5",
+    "range_mean_5",
+    "price_location_5",
+    "volume_ratio_5",
+    "flat_fraction_5",
+    "price_mean_gap_15",
+    "volatility_15",
+    "abs_move_15",
+    "range_mean_15",
+    "price_location_15",
+    "volume_ratio_15",
+    "flat_fraction_15",
+    "price_mean_gap_63",
+    "volatility_63",
+    "abs_move_63",
+    "range_mean_63",
+    "price_location_63",
+    "volume_ratio_63",
+    "flat_fraction_63",
+    "is_top",
+    "is_bottom",
+    "from_low",
+    "from_high",
+    "top_wick",
+    "bottom_wick"
+  ],
+  "classes": [
+    "TURN_DOWN",
+    "NO_TURN",
+    "TURN_UP"
+  ],
+  "event_offset": 0,
+  "confirmation": 3,
+  "weight": 3.0,
+  "train": 670095,
+  "validation": 1282786,
+  "validation_f1": 0.5891518555332003,
+  "grid": [
+    [
+      0.4588054944987929,
+      1.0
+    ],
+    [
+      0.500898332624253,
+      1.25
+    ],
+    [
+      0.5310263357156301,
+      1.5
+    ],
+    [
+      0.5520882510682462,
+      1.75
+    ],
+    [
+      0.5665654068347329,
+      2.0
+    ],
+    [
+      0.583481822253905,
+      2.5
+    ],
+    [
+      0.5891518555332003,
+      3.0
+    ],
+    [
+      0.5789748854360858,
+      4.0
+    ]
+  ],
+  "dataset": "cd7e96609c95365b4f229ad2359047670d21648f0b9d69ca313d3515edb9c703",
+  "source": "e4013378a99103949374069af42a8e27a13cc3750c09abf977cf228329dddaff",
+  "protocol": "49a3e9afa8b321a382fe835a4886ba2502a2920c1656b3741f938b0d74f2e35f",
+  "config": {
+    "version": "turn-greedy-time-v2",
+    "left": 3,
+    "right": 3,
+    "min_separation": 4,
+    "significance_k": 0.65,
+    "scale_lookback": 60,
+    "detect_delay_bars": 1
+  },
+  "timeframe": "1m"
+}

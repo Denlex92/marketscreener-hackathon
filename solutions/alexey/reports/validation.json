@@ -1,0 +1,515 @@
+{
+  "results": {
+    "majority": {
+      "n": 1290309,
+      "macro_f1": 0.2895350130378849,
+      "accuracy": 0.7677292803506757,
+      "balanced_accuracy": 0.3333333333333333,
+      "confusion": [
+        [
+          0,
+          148742,
+          0
+        ],
+        [
+          0,
+          990608,
+          0
+        ],
+        [
+          0,
+          150959,
+          0
+        ]
+      ],
+      "classes": {
+        "SELL_HOLD": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 148742
+        },
+        "NEUTRAL": {
+          "precision": 0.7677292803506757,
+          "recall": 1.0,
+          "f1": 0.8686050391136547,
+          "support": 990608
+        },
+        "BUY_HOLD": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 150959
+        }
+      }
+    },
+    "rule": {
+      "n": 1290309,
+      "macro_f1": 0.328920831972819,
+      "accuracy": 0.4508323200101681,
+      "balanced_accuracy": 0.36871656236195466,
+      "confusion": [
+        [
+          43090,
+          51512,
+          54140
+        ],
+        [
+          256325,
+          490051,
+          244232
+        ],
+        [
+          52742,
+          49645,
+          48572
+        ]
+      ],
+      "classes": {
+        "SELL_HOLD": {
+          "precision": 0.12236019729836409,
+          "recall": 0.2896962525715669,
+          "f1": 0.172050652926039,
+          "support": 148742
+        },
+        "NEUTRAL": {
+          "precision": 0.8288977821680357,
+          "recall": 0.49469719606544665,
+          "f1": 0.6196055672720469,
+          "support": 990608
+        },
+        "BUY_HOLD": {
+          "precision": 0.13999953883047409,
+          "recall": 0.3217562384488504,
+          "f1": 0.19510627572037123,
+          "support": 150959
+        }
+      }
+    },
+    "logistic": {
+      "n": 1290309,
+      "macro_f1": 0.519344250399666,
+      "accuracy": 0.708232679148948,
+      "balanced_accuracy": 0.5321685820418539,
+      "confusion": [
+        [
+          64239,
+          70306,
+          14197
+        ],
+        [
+          111528,
+          794929,
+          84151
+        ],
+        [
+          16197,
+          80091,
+          54671
+        ]
+      ],
+      "classes": {
+        "SELL_HOLD": {
+          "precision": 0.3346408701631556,
+          "recall": 0.4318820507993707,
+          "f1": 0.37709344713624066,
+          "support": 148742
+        },
+        "NEUTRAL": {
+          "precision": 0.8409046191472571,
+          "recall": 0.8024657584029202,
+          "f1": 0.8212356412976889,
+          "support": 990608
+        },
+        "BUY_HOLD": {
+          "precision": 0.35728242897940776,
+          "recall": 0.36215793692327053,
+          "f1": 0.35970366276506854,
+          "support": 150959
+        }
+      },
+      "weight": 5.0,
+      "switch_rate": 0.1350931195434739
+    },
+    "hist_ohlcv": {
+      "n": 1290309,
+      "macro_f1": 0.4303763742241859,
+      "accuracy": 0.6915917040026847,
+      "balanced_accuracy": 0.43263767148718385,
+      "confusion": [
+        [
+          43491,
+          84782,
+          20469
+        ],
+        [
+          108565,
+          822411,
+          59632
+        ],
+        [
+          38181,
+          86313,
+          26465
+        ]
+      ],
+      "classes": {
+        "SELL_HOLD": {
+          "precision": 0.228614833076636,
+          "recall": 0.2923921958828038,
+          "f1": 0.25659996636959814,
+          "support": 148742
+        },
+        "NEUTRAL": {
+          "precision": 0.8277866464822558,
+          "recall": 0.8302083165086492,
+          "f1": 0.8289957129479455,
+          "support": 990608
+        },
+        "BUY_HOLD": {
+          "precision": 0.248343749413509,
+          "recall": 0.1753125020700985,
+          "f1": 0.20553344335501408,
+          "support": 150959
+        }
+      },
+      "weight": 4.0,
+      "switch_rate": 0.10380541814629306
+    },
+    "hist_rd": {
+      "n": 1290309,
+      "macro_f1": 0.5492190253494563,
+      "accuracy": 0.7210877394484577,
+      "balanced_accuracy": 0.5684967426533044,
+      "confusion": [
+        [
+          68615,
+          65485,
+          14642
+        ],
+        [
+          105431,
+          795165,
+          90012
+        ],
+        [
+          15353,
+          68960,
+          66646
+        ]
+      ],
+      "classes": {
+        "SELL_HOLD": {
+          "precision": 0.36227751994466706,
+          "recall": 0.4613021204501755,
+          "f1": 0.40583661845206587,
+          "support": 148742
+        },
+        "NEUTRAL": {
+          "precision": 0.8553748346080614,
+          "recall": 0.8027039959297724,
+          "f1": 0.8282028394692686,
+          "support": 990608
+        },
+        "BUY_HOLD": {
+          "precision": 0.3890601284296556,
+          "recall": 0.4414841115799654,
+          "f1": 0.41361761812703446,
+          "support": 150959
+        }
+      },
+      "weight": 3.4,
+      "switch_rate": 0.19291795245553367
+    }
+  },
+  "grid": [
+    {
+      "name": "logistic",
+      "weight": 1.0,
+      "macro_f1": 0.36763469590898534,
+      "switch_rate": 0.019082140586474793
+    },
+    {
+      "name": "logistic",
+      "weight": 1.3,
+      "macro_f1": 0.3843026872539723,
+      "switch_rate": 0.02400096143408749
+    },
+    {
+      "name": "logistic",
+      "weight": 1.6,
+      "macro_f1": 0.4009194520322359,
+      "switch_rate": 0.029724595654938204
+    },
+    {
+      "name": "logistic",
+      "weight": 1.9,
+      "macro_f1": 0.41716970139055815,
+      "switch_rate": 0.03574984105323554
+    },
+    {
+      "name": "logistic",
+      "weight": 2.1,
+      "macro_f1": 0.42796571567669073,
+      "switch_rate": 0.04003830229348551
+    },
+    {
+      "name": "logistic",
+      "weight": 2.3,
+      "macro_f1": 0.43841435777232096,
+      "switch_rate": 0.04461131700962985
+    },
+    {
+      "name": "logistic",
+      "weight": 2.5,
+      "macro_f1": 0.448385246839941,
+      "switch_rate": 0.04941693674694125
+    },
+    {
+      "name": "logistic",
+      "weight": 2.7,
+      "macro_f1": 0.45755551577073134,
+      "switch_rate": 0.05462418782080109
+    },
+    {
+      "name": "logistic",
+      "weight": 2.9,
+      "macro_f1": 0.46636109142167087,
+      "switch_rate": 0.06006171786561633
+    },
+    {
+      "name": "logistic",
+      "weight": 3.1,
+      "macro_f1": 0.47497950733360755,
+      "switch_rate": 0.06597066075333013
+    },
+    {
+      "name": "logistic",
+      "weight": 3.4,
+      "macro_f1": 0.4869013863129938,
+      "switch_rate": 0.07542605486377099
+    },
+    {
+      "name": "logistic",
+      "weight": 3.7,
+      "macro_f1": 0.4973123269647479,
+      "switch_rate": 0.08550715648115124
+    },
+    {
+      "name": "logistic",
+      "weight": 4.0,
+      "macro_f1": 0.5056122037881777,
+      "switch_rate": 0.09636515886922946
+    },
+    {
+      "name": "logistic",
+      "weight": 4.5,
+      "macro_f1": 0.5156411600014634,
+      "switch_rate": 0.11595825515220122
+    },
+    {
+      "name": "logistic",
+      "weight": 5.0,
+      "macro_f1": 0.519344250399666,
+      "switch_rate": 0.1350931195434739
+    },
+    {
+      "name": "logistic",
+      "weight": 6.0,
+      "macro_f1": 0.5087141514555009,
+      "switch_rate": 0.17141594429885093
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 1.0,
+      "macro_f1": 0.303004955107697,
+      "switch_rate": 0.005960891342441112
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 1.3,
+      "macro_f1": 0.32471513566044663,
+      "switch_rate": 0.014277296199233954
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 1.6,
+      "macro_f1": 0.349948809613237,
+      "switch_rate": 0.02492595406826182
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 1.9,
+      "macro_f1": 0.37272718780465985,
+      "switch_rate": 0.03586769426396018
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 2.1,
+      "macro_f1": 0.38577779946575674,
+      "switch_rate": 0.04244653961263511
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 2.3,
+      "macro_f1": 0.3963430735087678,
+      "switch_rate": 0.04826088979174097
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 2.5,
+      "macro_f1": 0.4047557687882013,
+      "switch_rate": 0.05375734644191853
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 2.7,
+      "macro_f1": 0.4112282073209792,
+      "switch_rate": 0.059563943120318825
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 2.9,
+      "macro_f1": 0.4162533658398408,
+      "switch_rate": 0.06584272799168825
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 3.1,
+      "macro_f1": 0.4204634014525166,
+      "switch_rate": 0.0727859878735249
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 3.4,
+      "macro_f1": 0.4254722742170711,
+      "switch_rate": 0.08376959697303332
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 3.7,
+      "macro_f1": 0.4287185594509923,
+      "switch_rate": 0.09411741901468514
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 4.0,
+      "macro_f1": 0.4303763742241859,
+      "switch_rate": 0.10380541814629306
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 4.5,
+      "macro_f1": 0.42979617460808,
+      "switch_rate": 0.11973033324546033
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 5.0,
+      "macro_f1": 0.427019876219425,
+      "switch_rate": 0.13424566191635523
+    },
+    {
+      "name": "hist_ohlcv",
+      "weight": 6.0,
+      "macro_f1": 0.4155223189819614,
+      "switch_rate": 0.16258238094499666
+    },
+    {
+      "name": "hist_rd",
+      "weight": 1.0,
+      "macro_f1": 0.4121509356705991,
+      "switch_rate": 0.04991781289252097
+    },
+    {
+      "name": "hist_rd",
+      "weight": 1.3,
+      "macro_f1": 0.4585712969320234,
+      "switch_rate": 0.07364430040163134
+    },
+    {
+      "name": "hist_rd",
+      "weight": 1.6,
+      "macro_f1": 0.4933241302435845,
+      "switch_rate": 0.09719245739451363
+    },
+    {
+      "name": "hist_rd",
+      "weight": 1.9,
+      "macro_f1": 0.5164385147476475,
+      "switch_rate": 0.11722517716749112
+    },
+    {
+      "name": "hist_rd",
+      "weight": 2.1,
+      "macro_f1": 0.5273450476853859,
+      "switch_rate": 0.1293291671189542
+    },
+    {
+      "name": "hist_rd",
+      "weight": 2.3,
+      "macro_f1": 0.534842053566331,
+      "switch_rate": 0.14094158512568425
+    },
+    {
+      "name": "hist_rd",
+      "weight": 2.5,
+      "macro_f1": 0.5407432235395846,
+      "switch_rate": 0.15171895110642455
+    },
+    {
+      "name": "hist_rd",
+      "weight": 2.7,
+      "macro_f1": 0.5449231921648208,
+      "switch_rate": 0.16172716981717244
+    },
+    {
+      "name": "hist_rd",
+      "weight": 2.9,
+      "macro_f1": 0.5474480161133292,
+      "switch_rate": 0.1712980910881263
+    },
+    {
+      "name": "hist_rd",
+      "weight": 3.1,
+      "macro_f1": 0.5488613248262272,
+      "switch_rate": 0.18061547288600804
+    },
+    {
+      "name": "hist_rd",
+      "weight": 3.4,
+      "macro_f1": 0.5492190253494563,
+      "switch_rate": 0.19291795245553367
+    },
+    {
+      "name": "hist_rd",
+      "weight": 3.7,
+      "macro_f1": 0.5478066359950272,
+      "switch_rate": 0.2045373486128987
+    },
+    {
+      "name": "hist_rd",
+      "weight": 4.0,
+      "macro_f1": 0.5450168838460309,
+      "switch_rate": 0.2154410966551398
+    },
+    {
+      "name": "hist_rd",
+      "weight": 4.5,
+      "macro_f1": 0.5390142588914888,
+      "switch_rate": 0.23141796020903438
+    },
+    {
+      "name": "hist_rd",
+      "weight": 5.0,
+      "macro_f1": 0.5310934609985405,
+      "switch_rate": 0.24480592987733962
+    },
+    {
+      "name": "hist_rd",
+      "weight": 6.0,
+      "macro_f1": 0.5130918202810154,
+      "switch_rate": 0.26608153581341976
+    }
+  ]
+}

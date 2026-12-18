@@ -4,7 +4,26 @@
 
 ## Быстрый старт
 
-Полная поставка содержит каталог artifacts с 11 файлами joblib, отчёты и манифесты. Не загружайте веса из непроверенного источника. Для проверки на Windows x64 установите CPython 3.11.9, распакуйте архив и откройте PowerShell в папке project. Код работает на CPU. Доступ к данным заказчика и ключи для демонстрации не требуются.
+[Что проверяли](reports/acceptance.md) · [Карточка моделей](reports/profile.md) · [Сравнение с RD и без него](reports/api_comparison.json) · [Эмуляция торговли](reports/api_replay.json) · [Архив весов](MarketScreener-Models.zip)
+
+Скачайте [ZIP всей ветки с кодом и весами](https://github.com/Denlex92/marketscreener-hackathon/archive/refs/heads/feature/submission-v1.zip). Распакуйте его и откройте PowerShell в папке `solutions/alexey`. Вариант через Git приведён ниже. Если папка уже открыта, переходите сразу к проверке архива.
+
+~~~powershell
+git clone --branch feature/submission-v1 --single-branch https://github.com/Denlex92/marketscreener-hackathon.git marketscreener-v1
+Set-Location marketscreener-v1/solutions/alexey
+~~~
+
+В архиве весов 11 файлов joblib. Загружайте только модели из доверенных источников. Проверка на Windows x64 выполнена с CPython 3.11.9 на CPU. Для демонстрации достаточно синтетических примеров из репозитория. Доступ к данным заказчика и ключи API не требуются.
+
+~~~powershell
+$archive = ".\MarketScreener-Models.zip"
+if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne "1cc032aeba909539d86fca9a08569f7eac9e912707e6d4f2146b94212d4ea16e") {
+    throw "Контрольная сумма архива весов не совпала"
+}
+Expand-Archive -LiteralPath $archive -DestinationPath .
+~~~
+
+После распаковки в папке `artifacts` должны лежать 11 моделей. В отдельном комплекте для сдачи в папке `project` они уже распакованы. В обоих случаях дальше выполните команды ниже.
 
 ~~~powershell
 py -3.11 -m venv .venv

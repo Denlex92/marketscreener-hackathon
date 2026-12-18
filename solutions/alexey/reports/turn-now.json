@@ -1,0 +1,908 @@
+{
+  "model": {
+    "n": 1300955,
+    "per_class": {
+      "TURN_DOWN": {
+        "precision": 0.3864,
+        "recall": 0.4874,
+        "f1": 0.4311,
+        "support": 87138
+      },
+      "NO_TURN": {
+        "precision": 0.9196,
+        "recall": 0.888,
+        "f1": 0.9035,
+        "support": 1125569
+      },
+      "TURN_UP": {
+        "precision": 0.3982,
+        "recall": 0.4698,
+        "f1": 0.431,
+        "support": 88248
+      }
+    },
+    "macro_f1": 0.5886,
+    "accuracy": 0.8328,
+    "confusion_matrix": {
+      "labels": [
+        "TURN_DOWN",
+        "NO_TURN",
+        "TURN_UP"
+      ],
+      "rows_true_cols_pred": [
+        [
+          42475,
+          42590,
+          2073
+        ],
+        [
+          65455,
+          999544,
+          60570
+        ],
+        [
+          1989,
+          44804,
+          41455
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "TURN_DOWN": 109919,
+      "NO_TURN": 1086938,
+      "TURN_UP": 104098
+    },
+    "false_turns": 130087,
+    "missed": 91456,
+    "true_events": 175386,
+    "calls": 214017,
+    "issued_delay": 0,
+    "confirmation_delay": 3,
+    "days": {
+      "2026-10-24": {
+        "n": 290164,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.3922,
+            "recall": 0.473,
+            "f1": 0.4288,
+            "support": 19042
+          },
+          "NO_TURN": {
+            "precision": 0.92,
+            "recall": 0.8938,
+            "f1": 0.9067,
+            "support": 251694
+          },
+          "TURN_UP": {
+            "precision": 0.4002,
+            "recall": 0.467,
+            "f1": 0.431,
+            "support": 19428
+          }
+        },
+        "macro_f1": 0.5888,
+        "accuracy": 0.8376,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              9007,
+              9624,
+              411
+            ],
+            [
+              13548,
+              224960,
+              13186
+            ],
+            [
+              409,
+              9947,
+              9072
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 22964,
+          "NO_TURN": 244531,
+          "TURN_UP": 22669
+        },
+        "false_turns": 27554,
+        "missed": 20391,
+        "true_events": 38470,
+        "calls": 45633,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-25": {
+        "n": 335864,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.3963,
+            "recall": 0.4797,
+            "f1": 0.434,
+            "support": 22258
+          },
+          "NO_TURN": {
+            "precision": 0.9203,
+            "recall": 0.8921,
+            "f1": 0.9059,
+            "support": 291239
+          },
+          "TURN_UP": {
+            "precision": 0.3903,
+            "recall": 0.4643,
+            "f1": 0.4241,
+            "support": 22367
+          }
+        },
+        "macro_f1": 0.588,
+        "accuracy": 0.8362,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              10677,
+              11031,
+              550
+            ],
+            [
+              15765,
+              259800,
+              15674
+            ],
+            [
+              499,
+              11483,
+              10385
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 26941,
+          "NO_TURN": 282314,
+          "TURN_UP": 26609
+        },
+        "false_turns": 32488,
+        "missed": 23563,
+        "true_events": 44625,
+        "calls": 53550,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-26": {
+        "n": 337795,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.3778,
+            "recall": 0.5022,
+            "f1": 0.4312,
+            "support": 22938
+          },
+          "NO_TURN": {
+            "precision": 0.9185,
+            "recall": 0.881,
+            "f1": 0.8993,
+            "support": 291228
+          },
+          "TURN_UP": {
+            "precision": 0.4013,
+            "recall": 0.4749,
+            "f1": 0.435,
+            "support": 23629
+          }
+        },
+        "macro_f1": 0.5885,
+        "accuracy": 0.8269,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              11520,
+              10900,
+              518
+            ],
+            [
+              18438,
+              256565,
+              16225
+            ],
+            [
+              532,
+              11876,
+              11221
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 30490,
+          "NO_TURN": 279341,
+          "TURN_UP": 27964
+        },
+        "false_turns": 35713,
+        "missed": 23826,
+        "true_events": 46567,
+        "calls": 58454,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-27": {
+        "n": 337132,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.3818,
+            "recall": 0.4922,
+            "f1": 0.43,
+            "support": 22900
+          },
+          "NO_TURN": {
+            "precision": 0.9197,
+            "recall": 0.8861,
+            "f1": 0.9026,
+            "support": 291408
+          },
+          "TURN_UP": {
+            "precision": 0.4013,
+            "recall": 0.4722,
+            "f1": 0.4339,
+            "support": 22824
+          }
+        },
+        "macro_f1": 0.5888,
+        "accuracy": 0.8313,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              11271,
+              11035,
+              594
+            ],
+            [
+              17704,
+              258219,
+              15485
+            ],
+            [
+              549,
+              11498,
+              10777
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 29524,
+          "NO_TURN": 280752,
+          "TURN_UP": 26856
+        },
+        "false_turns": 34332,
+        "missed": 23676,
+        "true_events": 45724,
+        "calls": 56380,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      }
+    }
+  },
+  "rule": {
+    "n": 1300955,
+    "per_class": {
+      "TURN_DOWN": {
+        "precision": 0.3024,
+        "recall": 0.5565,
+        "f1": 0.3919,
+        "support": 87138
+      },
+      "NO_TURN": {
+        "precision": 0.9229,
+        "recall": 0.8049,
+        "f1": 0.8599,
+        "support": 1125569
+      },
+      "TURN_UP": {
+        "precision": 0.3028,
+        "recall": 0.5453,
+        "f1": 0.3894,
+        "support": 88248
+      }
+    },
+    "macro_f1": 0.5471,
+    "accuracy": 0.7707,
+    "confusion_matrix": {
+      "labels": [
+        "TURN_DOWN",
+        "NO_TURN",
+        "TURN_UP"
+      ],
+      "rows_true_cols_pred": [
+        [
+          48491,
+          37048,
+          1599
+        ],
+        [
+          110351,
+          906018,
+          109200
+        ],
+        [
+          1492,
+          38636,
+          48120
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "TURN_DOWN": 160334,
+      "NO_TURN": 981702,
+      "TURN_UP": 158919
+    },
+    "false_turns": 222642,
+    "missed": 78775,
+    "true_events": 175386,
+    "calls": 319253,
+    "issued_delay": 0,
+    "confirmation_delay": 3,
+    "days": {
+      "2026-10-24": {
+        "n": 290164,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.3048,
+            "recall": 0.5487,
+            "f1": 0.3919,
+            "support": 19042
+          },
+          "NO_TURN": {
+            "precision": 0.9239,
+            "recall": 0.8112,
+            "f1": 0.8639,
+            "support": 251694
+          },
+          "TURN_UP": {
+            "precision": 0.3032,
+            "recall": 0.5447,
+            "f1": 0.3896,
+            "support": 19428
+          }
+        },
+        "macro_f1": 0.5485,
+        "accuracy": 0.7761,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              10448,
+              8283,
+              311
+            ],
+            [
+              23526,
+              204163,
+              24005
+            ],
+            [
+              304,
+              8541,
+              10583
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 34278,
+          "NO_TURN": 220987,
+          "TURN_UP": 34899
+        },
+        "false_turns": 48146,
+        "missed": 17439,
+        "true_events": 38470,
+        "calls": 69177,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-25": {
+        "n": 335864,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.3092,
+            "recall": 0.5514,
+            "f1": 0.3962,
+            "support": 22258
+          },
+          "NO_TURN": {
+            "precision": 0.9236,
+            "recall": 0.81,
+            "f1": 0.8631,
+            "support": 291239
+          },
+          "TURN_UP": {
+            "precision": 0.2951,
+            "recall": 0.5377,
+            "f1": 0.3811,
+            "support": 22367
+          }
+        },
+        "macro_f1": 0.5468,
+        "accuracy": 0.7748,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              12272,
+              9535,
+              451
+            ],
+            [
+              27050,
+              235912,
+              28277
+            ],
+            [
+              362,
+              9978,
+              12027
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 39684,
+          "NO_TURN": 255425,
+          "TURN_UP": 40755
+        },
+        "false_turns": 56140,
+        "missed": 20326,
+        "true_events": 44625,
+        "calls": 80439,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-26": {
+        "n": 337795,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.2965,
+            "recall": 0.5685,
+            "f1": 0.3897,
+            "support": 22938
+          },
+          "NO_TURN": {
+            "precision": 0.9217,
+            "recall": 0.7966,
+            "f1": 0.8546,
+            "support": 291228
+          },
+          "TURN_UP": {
+            "precision": 0.3095,
+            "recall": 0.5519,
+            "f1": 0.3966,
+            "support": 23629
+          }
+        },
+        "macro_f1": 0.547,
+        "accuracy": 0.764,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              13040,
+              9518,
+              380
+            ],
+            [
+              30538,
+              231984,
+              28706
+            ],
+            [
+              405,
+              10184,
+              13040
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 43983,
+          "NO_TURN": 251686,
+          "TURN_UP": 42126
+        },
+        "false_turns": 60029,
+        "missed": 20487,
+        "true_events": 46567,
+        "calls": 86109,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-27": {
+        "n": 337132,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.3003,
+            "recall": 0.5559,
+            "f1": 0.39,
+            "support": 22900
+          },
+          "NO_TURN": {
+            "precision": 0.9225,
+            "recall": 0.8029,
+            "f1": 0.8585,
+            "support": 291408
+          },
+          "TURN_UP": {
+            "precision": 0.3031,
+            "recall": 0.5464,
+            "f1": 0.3899,
+            "support": 22824
+          }
+        },
+        "macro_f1": 0.5461,
+        "accuracy": 0.7687,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              12731,
+              9712,
+              457
+            ],
+            [
+              29237,
+              233959,
+              28212
+            ],
+            [
+              421,
+              9933,
+              12470
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 42389,
+          "NO_TURN": 253604,
+          "TURN_UP": 41139
+        },
+        "false_turns": 58327,
+        "missed": 20523,
+        "true_events": 45724,
+        "calls": 83528,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      }
+    }
+  },
+  "majority": {
+    "n": 1300955,
+    "per_class": {
+      "TURN_DOWN": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 87138
+      },
+      "NO_TURN": {
+        "precision": 0.8652,
+        "recall": 1.0,
+        "f1": 0.9277,
+        "support": 1125569
+      },
+      "TURN_UP": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 88248
+      }
+    },
+    "macro_f1": 0.3092,
+    "accuracy": 0.8652,
+    "confusion_matrix": {
+      "labels": [
+        "TURN_DOWN",
+        "NO_TURN",
+        "TURN_UP"
+      ],
+      "rows_true_cols_pred": [
+        [
+          0,
+          87138,
+          0
+        ],
+        [
+          0,
+          1125569,
+          0
+        ],
+        [
+          0,
+          88248,
+          0
+        ]
+      ]
+    },
+    "pred_distribution": {
+      "TURN_DOWN": 0,
+      "NO_TURN": 1300955,
+      "TURN_UP": 0
+    },
+    "false_turns": 0,
+    "missed": 175386,
+    "true_events": 175386,
+    "calls": 0,
+    "issued_delay": 0,
+    "confirmation_delay": 3,
+    "days": {
+      "2026-10-24": {
+        "n": 290164,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 19042
+          },
+          "NO_TURN": {
+            "precision": 0.8674,
+            "recall": 1.0,
+            "f1": 0.929,
+            "support": 251694
+          },
+          "TURN_UP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 19428
+          }
+        },
+        "macro_f1": 0.3097,
+        "accuracy": 0.8674,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              19042,
+              0
+            ],
+            [
+              0,
+              251694,
+              0
+            ],
+            [
+              0,
+              19428,
+              0
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 0,
+          "NO_TURN": 290164,
+          "TURN_UP": 0
+        },
+        "false_turns": 0,
+        "missed": 38470,
+        "true_events": 38470,
+        "calls": 0,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-25": {
+        "n": 335864,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22258
+          },
+          "NO_TURN": {
+            "precision": 0.8671,
+            "recall": 1.0,
+            "f1": 0.9288,
+            "support": 291239
+          },
+          "TURN_UP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22367
+          }
+        },
+        "macro_f1": 0.3096,
+        "accuracy": 0.8671,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              22258,
+              0
+            ],
+            [
+              0,
+              291239,
+              0
+            ],
+            [
+              0,
+              22367,
+              0
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 0,
+          "NO_TURN": 335864,
+          "TURN_UP": 0
+        },
+        "false_turns": 0,
+        "missed": 44625,
+        "true_events": 44625,
+        "calls": 0,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-26": {
+        "n": 337795,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22938
+          },
+          "NO_TURN": {
+            "precision": 0.8621,
+            "recall": 1.0,
+            "f1": 0.926,
+            "support": 291228
+          },
+          "TURN_UP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 23629
+          }
+        },
+        "macro_f1": 0.3087,
+        "accuracy": 0.8621,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              22938,
+              0
+            ],
+            [
+              0,
+              291228,
+              0
+            ],
+            [
+              0,
+              23629,
+              0
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 0,
+          "NO_TURN": 337795,
+          "TURN_UP": 0
+        },
+        "false_turns": 0,
+        "missed": 46567,
+        "true_events": 46567,
+        "calls": 0,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      },
+      "2026-10-27": {
+        "n": 337132,
+        "per_class": {
+          "TURN_DOWN": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22900
+          },
+          "NO_TURN": {
+            "precision": 0.8644,
+            "recall": 1.0,
+            "f1": 0.9273,
+            "support": 291408
+          },
+          "TURN_UP": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 22824
+          }
+        },
+        "macro_f1": 0.3091,
+        "accuracy": 0.8644,
+        "confusion_matrix": {
+          "labels": [
+            "TURN_DOWN",
+            "NO_TURN",
+            "TURN_UP"
+          ],
+          "rows_true_cols_pred": [
+            [
+              0,
+              22900,
+              0
+            ],
+            [
+              0,
+              291408,
+              0
+            ],
+            [
+              0,
+              22824,
+              0
+            ]
+          ]
+        },
+        "pred_distribution": {
+          "TURN_DOWN": 0,
+          "NO_TURN": 337132,
+          "TURN_UP": 0
+        },
+        "false_turns": 0,
+        "missed": 45724,
+        "true_events": 45724,
+        "calls": 0,
+        "issued_delay": 0,
+        "confirmation_delay": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,2793 @@
+{
+  "release": "a802c37b26e796fce91ec29dd07254683bb68537671e8cf8a28cbe35a765b4f8",
+  "results": {
+    "direction-1m-no_rd": {
+      "n": 1308962,
+      "symbols": 238,
+      "excluded": 0,
+      "nonoverlap": 17974,
+      "methods": {
+        "model": {
+          "n": 1308962,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.2435,
+              "recall": 0.3103,
+              "f1": 0.2729,
+              "support": 157984
+            },
+            "NEUTRAL": {
+              "precision": 0.8236,
+              "recall": 0.8215,
+              "f1": 0.8226,
+              "support": 996248
+            },
+            "BUY_HOLD": {
+              "precision": 0.2543,
+              "recall": 0.1873,
+              "f1": 0.2157,
+              "support": 154730
+            }
+          },
+          "macro_f1": 0.4371,
+          "accuracy": 0.6848,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                49022,
+                86938,
+                22024
+              ],
+              [
+                114839,
+                818433,
+                62976
+              ],
+              [
+                37428,
+                88320,
+                28982
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 201289,
+            "NEUTRAL": 993691,
+            "BUY_HOLD": 113982
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.4498,
+              "accuracy": 0.6996
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.444,
+              "accuracy": 0.7165
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.4223,
+              "accuracy": 0.6369
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.4333,
+              "accuracy": 0.6888
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 3.32,
+            "mean_run_len_true_SELL_HOLD": 2.71,
+            "mean_run_len_pred_NEUTRAL": 26.9,
+            "mean_run_len_true_NEUTRAL": 8.96,
+            "mean_run_len_pred_BUY_HOLD": 2.48,
+            "mean_run_len_true_BUY_HOLD": 2.8,
+            "switches_per_1000_bars_pred": 109.17,
+            "switches_per_1000_bars_true": 171.09,
+            "false_switch_rate": 0.7718,
+            "one_bar_flicker_share": 0.4582,
+            "true_runs_ge3": 49033,
+            "delay_bars_median": 0.0,
+            "delay_bars_mean": 0.35,
+            "missed_run_share": 0.6262
+          }
+        },
+        "primary": {
+          "n": 1308962,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.3701,
+              "recall": 0.4535,
+              "f1": 0.4076,
+              "support": 157984
+            },
+            "NEUTRAL": {
+              "precision": 0.85,
+              "recall": 0.7963,
+              "f1": 0.8223,
+              "support": 996248
+            },
+            "BUY_HOLD": {
+              "precision": 0.3836,
+              "recall": 0.4515,
+              "f1": 0.4148,
+              "support": 154730
+            }
+          },
+          "macro_f1": 0.5482,
+          "accuracy": 0.7142,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                71644,
+                70385,
+                15955
+              ],
+              [
+                106650,
+                793305,
+                96293
+              ],
+              [
+                15298,
+                69579,
+                69853
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 193592,
+            "NEUTRAL": 933269,
+            "BUY_HOLD": 182101
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.5543,
+              "accuracy": 0.7268
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.5475,
+              "accuracy": 0.7374
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.5417,
+              "accuracy": 0.6766
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.5478,
+              "accuracy": 0.7178
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 2.21,
+            "mean_run_len_true_SELL_HOLD": 2.71,
+            "mean_run_len_pred_NEUTRAL": 9.8,
+            "mean_run_len_true_NEUTRAL": 8.96,
+            "mean_run_len_pred_BUY_HOLD": 2.3,
+            "mean_run_len_true_BUY_HOLD": 2.8,
+            "switches_per_1000_bars_pred": 199.52,
+            "switches_per_1000_bars_true": 171.09,
+            "false_switch_rate": 0.671,
+            "one_bar_flicker_share": 0.4379,
+            "true_runs_ge3": 49033,
+            "delay_bars_median": 0.0,
+            "delay_bars_mean": 0.89,
+            "missed_run_share": 0.2546
+          }
+        },
+        "rule": {
+          "n": 1308962,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.1206,
+              "recall": 0.2817,
+              "f1": 0.1689,
+              "support": 157984
+            },
+            "NEUTRAL": {
+              "precision": 0.8225,
+              "recall": 0.485,
+              "f1": 0.6102,
+              "support": 996248
+            },
+            "BUY_HOLD": {
+              "precision": 0.1371,
+              "recall": 0.3122,
+              "f1": 0.1905,
+              "support": 154730
+            }
+          },
+          "macro_f1": 0.3232,
+          "accuracy": 0.4401,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                44502,
+                53476,
+                60006
+              ],
+              [
+                268900,
+                483225,
+                244123
+              ],
+              [
+                55615,
+                50809,
+                48306
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 369017,
+            "NEUTRAL": 587510,
+            "BUY_HOLD": 352435
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.3355,
+              "accuracy": 0.4661
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.3268,
+              "accuracy": 0.4671
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.3137,
+              "accuracy": 0.3948
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.3145,
+              "accuracy": 0.4362
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 4.62,
+            "mean_run_len_true_SELL_HOLD": 2.71,
+            "mean_run_len_pred_NEUTRAL": 4.26,
+            "mean_run_len_true_NEUTRAL": 8.96,
+            "mean_run_len_pred_BUY_HOLD": 4.77,
+            "mean_run_len_true_BUY_HOLD": 2.8,
+            "switches_per_1000_bars_pred": 222.39,
+            "switches_per_1000_bars_true": 171.09,
+            "false_switch_rate": 0.8782,
+            "one_bar_flicker_share": 0.3446,
+            "true_runs_ge3": 49033,
+            "delay_bars_median": 1.0,
+            "delay_bars_mean": 1.67,
+            "missed_run_share": 0.5402
+          }
+        },
+        "majority": {
+          "n": 1308962,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 157984
+            },
+            "NEUTRAL": {
+              "precision": 0.7611,
+              "recall": 1.0,
+              "f1": 0.8643,
+              "support": 996248
+            },
+            "BUY_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 154730
+            }
+          },
+          "macro_f1": 0.2881,
+          "accuracy": 0.7611,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                157984,
+                0
+              ],
+              [
+                0,
+                996248,
+                0
+              ],
+              [
+                0,
+                154730,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0,
+            "NEUTRAL": 1308962,
+            "BUY_HOLD": 0
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.2906,
+              "accuracy": 0.7725
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.2924,
+              "accuracy": 0.7811
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.2807,
+              "accuracy": 0.7274
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.289,
+              "accuracy": 0.7651
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": null,
+            "mean_run_len_true_SELL_HOLD": 2.71,
+            "mean_run_len_pred_NEUTRAL": 1820.53,
+            "mean_run_len_true_NEUTRAL": 8.96,
+            "mean_run_len_pred_BUY_HOLD": null,
+            "mean_run_len_true_BUY_HOLD": 2.8,
+            "switches_per_1000_bars_pred": 0.0,
+            "switches_per_1000_bars_true": 171.09,
+            "false_switch_rate": 0.0,
+            "one_bar_flicker_share": 0.0,
+            "true_runs_ge3": 49033,
+            "delay_bars_median": null,
+            "delay_bars_mean": null,
+            "missed_run_share": 1.0
+          }
+        }
+      }
+    },
+    "turn-1m": {
+      "n": 1300955,
+      "symbols": 238,
+      "excluded": 15197,
+      "nonoverlap": 19848,
+      "methods": {
+        "model": {
+          "n": 1300955,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.5823,
+              "recall": 0.6759,
+              "f1": 0.6256,
+              "support": 87138
+            },
+            "NO_TURN": {
+              "precision": 0.9492,
+              "recall": 0.9258,
+              "f1": 0.9373,
+              "support": 1125569
+            },
+            "TURN_UP": {
+              "precision": 0.5858,
+              "recall": 0.6775,
+              "f1": 0.6283,
+              "support": 88248
+            }
+          },
+          "macro_f1": 0.7304,
+          "accuracy": 0.8922,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                58894,
+                27769,
+                475
+              ],
+              [
+                41768,
+                1042000,
+                41801
+              ],
+              [
+                479,
+                27984,
+                59785
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 101141,
+            "NO_TURN": 1097753,
+            "TURN_UP": 102061
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289930,
+              "macro_f1": 0.7284,
+              "accuracy": 0.894
+            },
+            "2026-10-25": {
+              "n": 335864,
+              "macro_f1": 0.7304,
+              "accuracy": 0.8941
+            },
+            "2026-10-26": {
+              "n": 337793,
+              "macro_f1": 0.7339,
+              "accuracy": 0.8901
+            },
+            "2026-10-27": {
+              "n": 337368,
+              "macro_f1": 0.7284,
+              "accuracy": 0.8907
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 101141,
+              "true_events": 87138,
+              "precision_tol": 0.5823,
+              "recall_tol": 0.6759,
+              "f1_tol": 0.6256,
+              "false_turn_rate": 0.4177,
+              "miss_rate": 0.3241
+            },
+            "TURN_UP": {
+              "pred_events": 102061,
+              "true_events": 88248,
+              "precision_tol": 0.5858,
+              "recall_tol": 0.6775,
+              "f1_tol": 0.6283,
+              "false_turn_rate": 0.4142,
+              "miss_rate": 0.3225
+            },
+            "pred_events_per_1000_bars": 156.19,
+            "true_events_per_1000_bars": 134.81,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 1
+        },
+        "rule": {
+          "n": 1300955,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.4199,
+              "recall": 0.7769,
+              "f1": 0.5451,
+              "support": 87138
+            },
+            "NO_TURN": {
+              "precision": 0.9601,
+              "recall": 0.8359,
+              "f1": 0.8937,
+              "support": 1125569
+            },
+            "TURN_UP": {
+              "precision": 0.4239,
+              "recall": 0.7675,
+              "f1": 0.5462,
+              "support": 88248
+            }
+          },
+          "macro_f1": 0.6617,
+          "accuracy": 0.8273,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                67700,
+                18989,
+                449
+              ],
+              [
+                93158,
+                940820,
+                91591
+              ],
+              [
+                383,
+                20138,
+                67727
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 161241,
+            "NO_TURN": 979947,
+            "TURN_UP": 159767
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289930,
+              "macro_f1": 0.6622,
+              "accuracy": 0.8313
+            },
+            "2026-10-25": {
+              "n": 335864,
+              "macro_f1": 0.6605,
+              "accuracy": 0.8301
+            },
+            "2026-10-26": {
+              "n": 337793,
+              "macro_f1": 0.6643,
+              "accuracy": 0.8243
+            },
+            "2026-10-27": {
+              "n": 337368,
+              "macro_f1": 0.6596,
+              "accuracy": 0.824
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 161241,
+              "true_events": 87138,
+              "precision_tol": 0.4199,
+              "recall_tol": 0.7769,
+              "f1_tol": 0.5451,
+              "false_turn_rate": 0.5801,
+              "miss_rate": 0.2231
+            },
+            "TURN_UP": {
+              "pred_events": 159767,
+              "true_events": 88248,
+              "precision_tol": 0.4239,
+              "recall_tol": 0.7675,
+              "f1_tol": 0.5462,
+              "false_turn_rate": 0.5761,
+              "miss_rate": 0.2325
+            },
+            "pred_events_per_1000_bars": 246.75,
+            "true_events_per_1000_bars": 134.81,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 1
+        },
+        "majority": {
+          "n": 1300955,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 87138
+            },
+            "NO_TURN": {
+              "precision": 0.8652,
+              "recall": 1.0,
+              "f1": 0.9277,
+              "support": 1125569
+            },
+            "TURN_UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 88248
+            }
+          },
+          "macro_f1": 0.3092,
+          "accuracy": 0.8652,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                87138,
+                0
+              ],
+              [
+                0,
+                1125569,
+                0
+              ],
+              [
+                0,
+                88248,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 0,
+            "NO_TURN": 1300955,
+            "TURN_UP": 0
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289930,
+              "macro_f1": 0.3097,
+              "accuracy": 0.8674
+            },
+            "2026-10-25": {
+              "n": 335864,
+              "macro_f1": 0.3096,
+              "accuracy": 0.8671
+            },
+            "2026-10-26": {
+              "n": 337793,
+              "macro_f1": 0.3087,
+              "accuracy": 0.8622
+            },
+            "2026-10-27": {
+              "n": 337368,
+              "macro_f1": 0.3091,
+              "accuracy": 0.8644
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 0,
+              "true_events": 87138,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "TURN_UP": {
+              "pred_events": 0,
+              "true_events": 88248,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "pred_events_per_1000_bars": 0.0,
+            "true_events_per_1000_bars": 134.81,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 1
+        }
+      }
+    },
+    "direction-5m": {
+      "n": 219263,
+      "symbols": 238,
+      "excluded": 7190,
+      "nonoverlap": 3311,
+      "methods": {
+        "model": {
+          "n": 219263,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.4037,
+              "recall": 0.4028,
+              "f1": 0.4032,
+              "support": 54941
+            },
+            "NEUTRAL": {
+              "precision": 0.5814,
+              "recall": 0.5599,
+              "f1": 0.5704,
+              "support": 114799
+            },
+            "BUY_HOLD": {
+              "precision": 0.3766,
+              "recall": 0.4099,
+              "f1": 0.3925,
+              "support": 49523
+            }
+          },
+          "macro_f1": 0.4554,
+          "accuracy": 0.4866,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                22128,
+                24496,
+                8317
+              ],
+              [
+                25240,
+                64272,
+                25287
+              ],
+              [
+                7440,
+                21785,
+                20298
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 54808,
+            "NEUTRAL": 110553,
+            "BUY_HOLD": 53902
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 17958,
+              "macro_f1": 0.4449,
+              "accuracy": 0.4861
+            },
+            "2026-10-25": {
+              "n": 67968,
+              "macro_f1": 0.4576,
+              "accuracy": 0.488
+            },
+            "2026-10-26": {
+              "n": 67815,
+              "macro_f1": 0.4526,
+              "accuracy": 0.4802
+            },
+            "2026-10-27": {
+              "n": 65522,
+              "macro_f1": 0.4548,
+              "accuracy": 0.4919
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 1.83,
+            "mean_run_len_true_SELL_HOLD": 3.55,
+            "mean_run_len_pred_NEUTRAL": 2.67,
+            "mean_run_len_true_NEUTRAL": 4.08,
+            "mean_run_len_pred_BUY_HOLD": 1.82,
+            "mean_run_len_true_BUY_HOLD": 3.74,
+            "switches_per_1000_bars_pred": 457.34,
+            "switches_per_1000_bars_true": 256.01,
+            "false_switch_rate": 0.651,
+            "one_bar_flicker_share": 0.5861,
+            "true_runs_ge3": 13008,
+            "delay_bars_median": 1.0,
+            "delay_bars_mean": 1.32,
+            "missed_run_share": 0.2012
+          }
+        },
+        "rule": {
+          "n": 219263,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.2268,
+              "recall": 0.188,
+              "f1": 0.2056,
+              "support": 54941
+            },
+            "NEUTRAL": {
+              "precision": 0.5437,
+              "recall": 0.6379,
+              "f1": 0.5871,
+              "support": 114799
+            },
+            "BUY_HOLD": {
+              "precision": 0.2256,
+              "recall": 0.1778,
+              "f1": 0.1989,
+              "support": 49523
+            }
+          },
+          "macro_f1": 0.3305,
+          "accuracy": 0.4213,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                10328,
+                32702,
+                11911
+              ],
+              [
+                23259,
+                73235,
+                18305
+              ],
+              [
+                11960,
+                28759,
+                8804
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 45547,
+            "NEUTRAL": 134696,
+            "BUY_HOLD": 39020
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 17958,
+              "macro_f1": 0.3631,
+              "accuracy": 0.4316
+            },
+            "2026-10-25": {
+              "n": 67968,
+              "macro_f1": 0.3356,
+              "accuracy": 0.4275
+            },
+            "2026-10-26": {
+              "n": 67815,
+              "macro_f1": 0.3167,
+              "accuracy": 0.3934
+            },
+            "2026-10-27": {
+              "n": 65522,
+              "macro_f1": 0.3252,
+              "accuracy": 0.4408
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 3.46,
+            "mean_run_len_true_SELL_HOLD": 3.55,
+            "mean_run_len_pred_NEUTRAL": 5.67,
+            "mean_run_len_true_NEUTRAL": 4.08,
+            "mean_run_len_pred_BUY_HOLD": 3.75,
+            "mean_run_len_true_BUY_HOLD": 3.74,
+            "switches_per_1000_bars_pred": 212.59,
+            "switches_per_1000_bars_true": 256.01,
+            "false_switch_rate": 0.7777,
+            "one_bar_flicker_share": 0.3088,
+            "true_runs_ge3": 13008,
+            "delay_bars_median": 3.0,
+            "delay_bars_mean": 3.85,
+            "missed_run_share": 0.6392
+          }
+        },
+        "majority": {
+          "n": 219263,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 54941
+            },
+            "NEUTRAL": {
+              "precision": 0.5236,
+              "recall": 1.0,
+              "f1": 0.6873,
+              "support": 114799
+            },
+            "BUY_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 49523
+            }
+          },
+          "macro_f1": 0.2291,
+          "accuracy": 0.5236,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                54941,
+                0
+              ],
+              [
+                0,
+                114799,
+                0
+              ],
+              [
+                0,
+                49523,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0,
+            "NEUTRAL": 219263,
+            "BUY_HOLD": 0
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 17958,
+              "macro_f1": 0.2228,
+              "accuracy": 0.5021
+            },
+            "2026-10-25": {
+              "n": 67968,
+              "macro_f1": 0.2279,
+              "accuracy": 0.5194
+            },
+            "2026-10-26": {
+              "n": 67815,
+              "macro_f1": 0.2236,
+              "accuracy": 0.5048
+            },
+            "2026-10-27": {
+              "n": 65522,
+              "macro_f1": 0.2374,
+              "accuracy": 0.5532
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": null,
+            "mean_run_len_true_SELL_HOLD": 3.55,
+            "mean_run_len_pred_NEUTRAL": 304.96,
+            "mean_run_len_true_NEUTRAL": 4.08,
+            "mean_run_len_pred_BUY_HOLD": null,
+            "mean_run_len_true_BUY_HOLD": 3.74,
+            "switches_per_1000_bars_pred": 0.0,
+            "switches_per_1000_bars_true": 256.01,
+            "false_switch_rate": 0.0,
+            "one_bar_flicker_share": 0.0,
+            "true_runs_ge3": 13008,
+            "delay_bars_median": null,
+            "delay_bars_mean": null,
+            "missed_run_share": 1.0
+          }
+        }
+      }
+    },
+    "turn-5m": {
+      "n": 223292,
+      "symbols": 238,
+      "excluded": 3161,
+      "nonoverlap": 3779,
+      "methods": {
+        "model": {
+          "n": 223292,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.5851,
+              "recall": 0.789,
+              "f1": 0.6719,
+              "support": 15584
+            },
+            "NO_TURN": {
+              "precision": 0.9632,
+              "recall": 0.9073,
+              "f1": 0.9344,
+              "support": 190963
+            },
+            "TURN_UP": {
+              "precision": 0.5916,
+              "recall": 0.791,
+              "f1": 0.6769,
+              "support": 16745
+            }
+          },
+          "macro_f1": 0.7611,
+          "accuracy": 0.8903,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                12296,
+                3203,
+                85
+              ],
+              [
+                8638,
+                173265,
+                9060
+              ],
+              [
+                81,
+                3418,
+                13246
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 21015,
+            "NO_TURN": 179886,
+            "TURN_UP": 22391
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 20922,
+              "macro_f1": 0.7599,
+              "accuracy": 0.8905
+            },
+            "2026-10-25": {
+              "n": 67661,
+              "macro_f1": 0.7548,
+              "accuracy": 0.8879
+            },
+            "2026-10-26": {
+              "n": 67577,
+              "macro_f1": 0.7692,
+              "accuracy": 0.8953
+            },
+            "2026-10-27": {
+              "n": 67132,
+              "macro_f1": 0.7592,
+              "accuracy": 0.8878
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 21015,
+              "true_events": 15584,
+              "precision_tol": 0.5851,
+              "recall_tol": 0.789,
+              "f1_tol": 0.6719,
+              "false_turn_rate": 0.4149,
+              "miss_rate": 0.211
+            },
+            "TURN_UP": {
+              "pred_events": 22391,
+              "true_events": 16745,
+              "precision_tol": 0.5916,
+              "recall_tol": 0.791,
+              "f1_tol": 0.6769,
+              "false_turn_rate": 0.4084,
+              "miss_rate": 0.209
+            },
+            "pred_events_per_1000_bars": 194.39,
+            "true_events_per_1000_bars": 144.78,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 5
+        },
+        "rule": {
+          "n": 223292,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.4486,
+              "recall": 0.8874,
+              "f1": 0.5959,
+              "support": 15584
+            },
+            "NO_TURN": {
+              "precision": 0.9772,
+              "recall": 0.8216,
+              "f1": 0.8927,
+              "support": 190963
+            },
+            "TURN_UP": {
+              "precision": 0.4632,
+              "recall": 0.8821,
+              "f1": 0.6074,
+              "support": 16745
+            }
+          },
+          "macro_f1": 0.6987,
+          "accuracy": 0.8308,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                13829,
+                1725,
+                30
+              ],
+              [
+                16971,
+                156903,
+                17089
+              ],
+              [
+                30,
+                1944,
+                14771
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 30830,
+            "NO_TURN": 160572,
+            "TURN_UP": 31890
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 20922,
+              "macro_f1": 0.7005,
+              "accuracy": 0.8329
+            },
+            "2026-10-25": {
+              "n": 67661,
+              "macro_f1": 0.694,
+              "accuracy": 0.8296
+            },
+            "2026-10-26": {
+              "n": 67577,
+              "macro_f1": 0.7028,
+              "accuracy": 0.8354
+            },
+            "2026-10-27": {
+              "n": 67132,
+              "macro_f1": 0.6982,
+              "accuracy": 0.8266
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 30830,
+              "true_events": 15584,
+              "precision_tol": 0.4486,
+              "recall_tol": 0.8874,
+              "f1_tol": 0.5959,
+              "false_turn_rate": 0.5514,
+              "miss_rate": 0.1126
+            },
+            "TURN_UP": {
+              "pred_events": 31890,
+              "true_events": 16745,
+              "precision_tol": 0.4632,
+              "recall_tol": 0.8821,
+              "f1_tol": 0.6074,
+              "false_turn_rate": 0.5368,
+              "miss_rate": 0.1179
+            },
+            "pred_events_per_1000_bars": 280.89,
+            "true_events_per_1000_bars": 144.78,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 5
+        },
+        "majority": {
+          "n": 223292,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 15584
+            },
+            "NO_TURN": {
+              "precision": 0.8552,
+              "recall": 1.0,
+              "f1": 0.922,
+              "support": 190963
+            },
+            "TURN_UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 16745
+            }
+          },
+          "macro_f1": 0.3073,
+          "accuracy": 0.8552,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                15584,
+                0
+              ],
+              [
+                0,
+                190963,
+                0
+              ],
+              [
+                0,
+                16745,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 0,
+            "NO_TURN": 223292,
+            "TURN_UP": 0
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 20922,
+              "macro_f1": 0.3074,
+              "accuracy": 0.8554
+            },
+            "2026-10-25": {
+              "n": 67661,
+              "macro_f1": 0.3073,
+              "accuracy": 0.8553
+            },
+            "2026-10-26": {
+              "n": 67577,
+              "macro_f1": 0.308,
+              "accuracy": 0.8588
+            },
+            "2026-10-27": {
+              "n": 67132,
+              "macro_f1": 0.3066,
+              "accuracy": 0.8514
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 0,
+              "true_events": 15584,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "TURN_UP": {
+              "pred_events": 0,
+              "true_events": 16745,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "pred_events_per_1000_bars": 0.0,
+            "true_events_per_1000_bars": 144.78,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 5
+        }
+      }
+    },
+    "direction-15m": {
+      "n": 57514,
+      "symbols": 238,
+      "excluded": 2420,
+      "nonoverlap": 937,
+      "methods": {
+        "model": {
+          "n": 57514,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.2806,
+              "recall": 0.4894,
+              "f1": 0.3567,
+              "support": 12530
+            },
+            "NEUTRAL": {
+              "precision": 0.6583,
+              "recall": 0.3706,
+              "f1": 0.4742,
+              "support": 30843
+            },
+            "BUY_HOLD": {
+              "precision": 0.3224,
+              "recall": 0.4172,
+              "f1": 0.3637,
+              "support": 14141
+            }
+          },
+          "macro_f1": 0.3982,
+          "accuracy": 0.4079,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                6132,
+                2763,
+                3635
+              ],
+              [
+                10649,
+                11430,
+                8764
+              ],
+              [
+                5070,
+                3171,
+                5900
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 21851,
+            "NEUTRAL": 17364,
+            "BUY_HOLD": 18299
+          },
+          "by_day": {
+            "2026-10-25": {
+              "n": 15104,
+              "macro_f1": 0.419,
+              "accuracy": 0.4328
+            },
+            "2026-10-26": {
+              "n": 22527,
+              "macro_f1": 0.3779,
+              "accuracy": 0.384
+            },
+            "2026-10-27": {
+              "n": 19883,
+              "macro_f1": 0.4038,
+              "accuracy": 0.4161
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 2.79,
+            "mean_run_len_true_SELL_HOLD": 3.32,
+            "mean_run_len_pred_NEUTRAL": 3.81,
+            "mean_run_len_true_NEUTRAL": 4.07,
+            "mean_run_len_pred_BUY_HOLD": 2.47,
+            "mean_run_len_true_BUY_HOLD": 3.57,
+            "switches_per_1000_bars_pred": 339.88,
+            "switches_per_1000_bars_true": 262.16,
+            "false_switch_rate": 0.7265,
+            "one_bar_flicker_share": 0.5331,
+            "true_runs_ge3": 3370,
+            "delay_bars_median": 0.0,
+            "delay_bars_mean": 0.96,
+            "missed_run_share": 0.2246
+          }
+        },
+        "rule": {
+          "n": 57514,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.182,
+              "recall": 0.1751,
+              "f1": 0.1785,
+              "support": 12530
+            },
+            "NEUTRAL": {
+              "precision": 0.556,
+              "recall": 0.6291,
+              "f1": 0.5903,
+              "support": 30843
+            },
+            "BUY_HOLD": {
+              "precision": 0.2478,
+              "recall": 0.1851,
+              "f1": 0.2119,
+              "support": 14141
+            }
+          },
+          "macro_f1": 0.3269,
+          "accuracy": 0.421,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                2194,
+                7245,
+                3091
+              ],
+              [
+                6586,
+                19402,
+                4855
+              ],
+              [
+                3276,
+                8248,
+                2617
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 12056,
+            "NEUTRAL": 34895,
+            "BUY_HOLD": 10563
+          },
+          "by_day": {
+            "2026-10-25": {
+              "n": 15104,
+              "macro_f1": 0.3317,
+              "accuracy": 0.4192
+            },
+            "2026-10-26": {
+              "n": 22527,
+              "macro_f1": 0.3199,
+              "accuracy": 0.409
+            },
+            "2026-10-27": {
+              "n": 19883,
+              "macro_f1": 0.3246,
+              "accuracy": 0.436
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 3.54,
+            "mean_run_len_true_SELL_HOLD": 3.32,
+            "mean_run_len_pred_NEUTRAL": 5.42,
+            "mean_run_len_true_NEUTRAL": 4.07,
+            "mean_run_len_pred_BUY_HOLD": 3.52,
+            "mean_run_len_true_BUY_HOLD": 3.57,
+            "switches_per_1000_bars_pred": 219.13,
+            "switches_per_1000_bars_true": 262.16,
+            "false_switch_rate": 0.7883,
+            "one_bar_flicker_share": 0.3125,
+            "true_runs_ge3": 3370,
+            "delay_bars_median": 3.0,
+            "delay_bars_mean": 3.69,
+            "missed_run_share": 0.6493
+          }
+        },
+        "majority": {
+          "n": 57514,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 12530
+            },
+            "NEUTRAL": {
+              "precision": 0.5363,
+              "recall": 1.0,
+              "f1": 0.6981,
+              "support": 30843
+            },
+            "BUY_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14141
+            }
+          },
+          "macro_f1": 0.2327,
+          "accuracy": 0.5363,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                12530,
+                0
+              ],
+              [
+                0,
+                30843,
+                0
+              ],
+              [
+                0,
+                14141,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0,
+            "NEUTRAL": 57514,
+            "BUY_HOLD": 0
+          },
+          "by_day": {
+            "2026-10-25": {
+              "n": 15104,
+              "macro_f1": 0.2332,
+              "accuracy": 0.5379
+            },
+            "2026-10-26": {
+              "n": 22527,
+              "macro_f1": 0.2291,
+              "accuracy": 0.5237
+            },
+            "2026-10-27": {
+              "n": 19883,
+              "macro_f1": 0.2364,
+              "accuracy": 0.5493
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": null,
+            "mean_run_len_true_SELL_HOLD": 3.32,
+            "mean_run_len_pred_NEUTRAL": 237.66,
+            "mean_run_len_true_NEUTRAL": 4.07,
+            "mean_run_len_pred_BUY_HOLD": null,
+            "mean_run_len_true_BUY_HOLD": 3.57,
+            "switches_per_1000_bars_pred": 0.0,
+            "switches_per_1000_bars_true": 262.16,
+            "false_switch_rate": 0.0,
+            "one_bar_flicker_share": 0.0,
+            "true_runs_ge3": 3370,
+            "delay_bars_median": null,
+            "delay_bars_mean": null,
+            "missed_run_share": 1.0
+          }
+        }
+      }
+    },
+    "turn-15m": {
+      "n": 59031,
+      "symbols": 238,
+      "excluded": 903,
+      "nonoverlap": 941,
+      "methods": {
+        "model": {
+          "n": 59031,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.5595,
+              "recall": 0.827,
+              "f1": 0.6674,
+              "support": 3855
+            },
+            "NO_TURN": {
+              "precision": 0.971,
+              "recall": 0.9063,
+              "f1": 0.9376,
+              "support": 50487
+            },
+            "TURN_UP": {
+              "precision": 0.6327,
+              "recall": 0.8381,
+              "f1": 0.7211,
+              "support": 4689
+            }
+          },
+          "macro_f1": 0.7754,
+          "accuracy": 0.8957,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                3188,
+                647,
+                20
+              ],
+              [
+                2469,
+                45757,
+                2261
+              ],
+              [
+                41,
+                718,
+                3930
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 5698,
+            "NO_TURN": 47122,
+            "TURN_UP": 6211
+          },
+          "by_day": {
+            "2026-10-25": {
+              "n": 14800,
+              "macro_f1": 0.7857,
+              "accuracy": 0.9026
+            },
+            "2026-10-26": {
+              "n": 22529,
+              "macro_f1": 0.7814,
+              "accuracy": 0.8998
+            },
+            "2026-10-27": {
+              "n": 21702,
+              "macro_f1": 0.7617,
+              "accuracy": 0.8868
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 5698,
+              "true_events": 3855,
+              "precision_tol": 0.5595,
+              "recall_tol": 0.827,
+              "f1_tol": 0.6674,
+              "false_turn_rate": 0.4405,
+              "miss_rate": 0.173
+            },
+            "TURN_UP": {
+              "pred_events": 6211,
+              "true_events": 4689,
+              "precision_tol": 0.6327,
+              "recall_tol": 0.8381,
+              "f1_tol": 0.7211,
+              "false_turn_rate": 0.3673,
+              "miss_rate": 0.1619
+            },
+            "pred_events_per_1000_bars": 201.74,
+            "true_events_per_1000_bars": 144.74,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 15
+        },
+        "rule": {
+          "n": 59031,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.4335,
+              "recall": 0.9284,
+              "f1": 0.591,
+              "support": 3855
+            },
+            "NO_TURN": {
+              "precision": 0.9862,
+              "recall": 0.8231,
+              "f1": 0.8973,
+              "support": 50487
+            },
+            "TURN_UP": {
+              "precision": 0.5063,
+              "recall": 0.9326,
+              "f1": 0.6563,
+              "support": 4689
+            }
+          },
+          "macro_f1": 0.7149,
+          "accuracy": 0.8387,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                3579,
+                270,
+                6
+              ],
+              [
+                4673,
+                41556,
+                4258
+              ],
+              [
+                4,
+                312,
+                4373
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 8256,
+            "NO_TURN": 42138,
+            "TURN_UP": 8637
+          },
+          "by_day": {
+            "2026-10-25": {
+              "n": 14800,
+              "macro_f1": 0.7166,
+              "accuracy": 0.842
+            },
+            "2026-10-26": {
+              "n": 22529,
+              "macro_f1": 0.717,
+              "accuracy": 0.841
+            },
+            "2026-10-27": {
+              "n": 21702,
+              "macro_f1": 0.7108,
+              "accuracy": 0.834
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 8256,
+              "true_events": 3855,
+              "precision_tol": 0.4335,
+              "recall_tol": 0.9284,
+              "f1_tol": 0.591,
+              "false_turn_rate": 0.5665,
+              "miss_rate": 0.0716
+            },
+            "TURN_UP": {
+              "pred_events": 8637,
+              "true_events": 4689,
+              "precision_tol": 0.5063,
+              "recall_tol": 0.9326,
+              "f1_tol": 0.6563,
+              "false_turn_rate": 0.4937,
+              "miss_rate": 0.0674
+            },
+            "pred_events_per_1000_bars": 286.17,
+            "true_events_per_1000_bars": 144.74,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 15
+        },
+        "majority": {
+          "n": 59031,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3855
+            },
+            "NO_TURN": {
+              "precision": 0.8553,
+              "recall": 1.0,
+              "f1": 0.922,
+              "support": 50487
+            },
+            "TURN_UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 4689
+            }
+          },
+          "macro_f1": 0.3073,
+          "accuracy": 0.8553,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                3855,
+                0
+              ],
+              [
+                0,
+                50487,
+                0
+              ],
+              [
+                0,
+                4689,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 0,
+            "NO_TURN": 59031,
+            "TURN_UP": 0
+          },
+          "by_day": {
+            "2026-10-25": {
+              "n": 14800,
+              "macro_f1": 0.3072,
+              "accuracy": 0.8545
+            },
+            "2026-10-26": {
+              "n": 22529,
+              "macro_f1": 0.3076,
+              "accuracy": 0.8565
+            },
+            "2026-10-27": {
+              "n": 21702,
+              "macro_f1": 0.3072,
+              "accuracy": 0.8546
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 0,
+              "true_events": 3855,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "TURN_UP": {
+              "pred_events": 0,
+              "true_events": 4689,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "pred_events_per_1000_bars": 0.0,
+            "true_events_per_1000_bars": 144.74,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 15
+        }
+      }
+    },
+    "direction-1h": {
+      "n": 1362,
+      "symbols": 227,
+      "excluded": 2274,
+      "nonoverlap": 227,
+      "methods": {
+        "model": {
+          "n": 1362,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0676,
+              "recall": 0.375,
+              "f1": 0.1146,
+              "support": 88
+            },
+            "NEUTRAL": {
+              "precision": 0.4935,
+              "recall": 0.3473,
+              "f1": 0.4077,
+              "support": 550
+            },
+            "BUY_HOLD": {
+              "precision": 0.5359,
+              "recall": 0.3605,
+              "f1": 0.431,
+              "support": 724
+            }
+          },
+          "macro_f1": 0.3178,
+          "accuracy": 0.3561,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                33,
+                20,
+                35
+              ],
+              [
+                168,
+                191,
+                191
+              ],
+              [
+                287,
+                176,
+                261
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 488,
+            "NEUTRAL": 387,
+            "BUY_HOLD": 487
+          },
+          "by_day": {
+            "2026-10-27": {
+              "n": 1362,
+              "macro_f1": 0.3178,
+              "accuracy": 0.3561
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 2.4,
+            "mean_run_len_true_SELL_HOLD": 2.15,
+            "mean_run_len_pred_NEUTRAL": 2.33,
+            "mean_run_len_true_NEUTRAL": 2.67,
+            "mean_run_len_pred_BUY_HOLD": 2.34,
+            "mean_run_len_true_BUY_HOLD": 3.62,
+            "switches_per_1000_bars_pred": 256.98,
+            "switches_per_1000_bars_true": 161.53,
+            "false_switch_rate": 0.6445,
+            "one_bar_flicker_share": 0.4593,
+            "true_runs_ge3": 137,
+            "delay_bars_median": 1.0,
+            "delay_bars_mean": 0.95,
+            "missed_run_share": 0.3358
+          }
+        },
+        "rule": {
+          "n": 1362,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0759,
+              "recall": 0.25,
+              "f1": 0.1164,
+              "support": 88
+            },
+            "NEUTRAL": {
+              "precision": 0.3953,
+              "recall": 0.6418,
+              "f1": 0.4893,
+              "support": 550
+            },
+            "BUY_HOLD": {
+              "precision": 0.4525,
+              "recall": 0.1119,
+              "f1": 0.1794,
+              "support": 724
+            }
+          },
+          "macro_f1": 0.2617,
+          "accuracy": 0.3348,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                22,
+                48,
+                18
+              ],
+              [
+                117,
+                353,
+                80
+              ],
+              [
+                151,
+                492,
+                81
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 290,
+            "NEUTRAL": 893,
+            "BUY_HOLD": 179
+          },
+          "by_day": {
+            "2026-10-27": {
+              "n": 1362,
+              "macro_f1": 0.2617,
+              "accuracy": 0.3348
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": 2.28,
+            "mean_run_len_true_SELL_HOLD": 2.15,
+            "mean_run_len_pred_NEUTRAL": 2.8,
+            "mean_run_len_true_NEUTRAL": 2.67,
+            "mean_run_len_pred_BUY_HOLD": 2.03,
+            "mean_run_len_true_BUY_HOLD": 3.62,
+            "switches_per_1000_bars_pred": 225.4,
+            "switches_per_1000_bars_true": 161.53,
+            "false_switch_rate": 0.7758,
+            "one_bar_flicker_share": 0.3839,
+            "true_runs_ge3": 137,
+            "delay_bars_median": 4.0,
+            "delay_bars_mean": 2.57,
+            "missed_run_share": 0.6788
+          }
+        },
+        "majority": {
+          "n": 1362,
+          "per_class": {
+            "SELL_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 88
+            },
+            "NEUTRAL": {
+              "precision": 0.4038,
+              "recall": 1.0,
+              "f1": 0.5753,
+              "support": 550
+            },
+            "BUY_HOLD": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 724
+            }
+          },
+          "macro_f1": 0.1918,
+          "accuracy": 0.4038,
+          "confusion_matrix": {
+            "labels": [
+              "SELL_HOLD",
+              "NEUTRAL",
+              "BUY_HOLD"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                88,
+                0
+              ],
+              [
+                0,
+                550,
+                0
+              ],
+              [
+                0,
+                724,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL_HOLD": 0,
+            "NEUTRAL": 1362,
+            "BUY_HOLD": 0
+          },
+          "by_day": {
+            "2026-10-27": {
+              "n": 1362,
+              "macro_f1": 0.1918,
+              "accuracy": 0.4038
+            }
+          },
+          "state": {
+            "mean_run_len_pred_SELL_HOLD": null,
+            "mean_run_len_true_SELL_HOLD": 2.15,
+            "mean_run_len_pred_NEUTRAL": 6.0,
+            "mean_run_len_true_NEUTRAL": 2.67,
+            "mean_run_len_pred_BUY_HOLD": null,
+            "mean_run_len_true_BUY_HOLD": 3.62,
+            "switches_per_1000_bars_pred": 0.0,
+            "switches_per_1000_bars_true": 161.53,
+            "false_switch_rate": 0.0,
+            "one_bar_flicker_share": 0.0,
+            "true_runs_ge3": 137,
+            "delay_bars_median": null,
+            "delay_bars_mean": null,
+            "missed_run_share": 1.0
+          }
+        }
+      }
+    },
+    "turn-1h": {
+      "n": 2945,
+      "symbols": 227,
+      "excluded": 691,
+      "nonoverlap": 227,
+      "methods": {
+        "model": {
+          "n": 2945,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.5973,
+              "recall": 0.6553,
+              "f1": 0.625,
+              "support": 206
+            },
+            "NO_TURN": {
+              "precision": 0.9337,
+              "recall": 0.9519,
+              "f1": 0.9427,
+              "support": 2515
+            },
+            "TURN_UP": {
+              "precision": 0.7742,
+              "recall": 0.5357,
+              "f1": 0.6332,
+              "support": 224
+            }
+          },
+          "macro_f1": 0.7337,
+          "accuracy": 0.8995,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                135,
+                71,
+                0
+              ],
+              [
+                86,
+                2394,
+                35
+              ],
+              [
+                5,
+                99,
+                120
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 226,
+            "NO_TURN": 2564,
+            "TURN_UP": 155
+          },
+          "by_day": {
+            "2026-10-27": {
+              "n": 2945,
+              "macro_f1": 0.7337,
+              "accuracy": 0.8995
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 226,
+              "true_events": 206,
+              "precision_tol": 0.5973,
+              "recall_tol": 0.6553,
+              "f1_tol": 0.625,
+              "false_turn_rate": 0.4027,
+              "miss_rate": 0.3447
+            },
+            "TURN_UP": {
+              "pred_events": 155,
+              "true_events": 224,
+              "precision_tol": 0.7742,
+              "recall_tol": 0.5357,
+              "f1_tol": 0.6332,
+              "false_turn_rate": 0.2258,
+              "miss_rate": 0.4643
+            },
+            "pred_events_per_1000_bars": 129.37,
+            "true_events_per_1000_bars": 146.01,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 60
+        },
+        "rule": {
+          "n": 2945,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.4515,
+              "recall": 0.9709,
+              "f1": 0.6163,
+              "support": 206
+            },
+            "NO_TURN": {
+              "precision": 0.9903,
+              "recall": 0.8569,
+              "f1": 0.9188,
+              "support": 2515
+            },
+            "TURN_UP": {
+              "precision": 0.6411,
+              "recall": 0.933,
+              "f1": 0.76,
+              "support": 224
+            }
+          },
+          "macro_f1": 0.765,
+          "accuracy": 0.8706,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                200,
+                6,
+                0
+              ],
+              [
+                243,
+                2155,
+                117
+              ],
+              [
+                0,
+                15,
+                209
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 443,
+            "NO_TURN": 2176,
+            "TURN_UP": 326
+          },
+          "by_day": {
+            "2026-10-27": {
+              "n": 2945,
+              "macro_f1": 0.765,
+              "accuracy": 0.8706
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 443,
+              "true_events": 206,
+              "precision_tol": 0.4515,
+              "recall_tol": 0.9709,
+              "f1_tol": 0.6163,
+              "false_turn_rate": 0.5485,
+              "miss_rate": 0.0291
+            },
+            "TURN_UP": {
+              "pred_events": 326,
+              "true_events": 224,
+              "precision_tol": 0.6411,
+              "recall_tol": 0.933,
+              "f1_tol": 0.76,
+              "false_turn_rate": 0.3589,
+              "miss_rate": 0.067
+            },
+            "pred_events_per_1000_bars": 261.12,
+            "true_events_per_1000_bars": 146.01,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 60
+        },
+        "majority": {
+          "n": 2945,
+          "per_class": {
+            "TURN_DOWN": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 206
+            },
+            "NO_TURN": {
+              "precision": 0.854,
+              "recall": 1.0,
+              "f1": 0.9212,
+              "support": 2515
+            },
+            "TURN_UP": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 224
+            }
+          },
+          "macro_f1": 0.3071,
+          "accuracy": 0.854,
+          "confusion_matrix": {
+            "labels": [
+              "TURN_DOWN",
+              "NO_TURN",
+              "TURN_UP"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                206,
+                0
+              ],
+              [
+                0,
+                2515,
+                0
+              ],
+              [
+                0,
+                224,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "TURN_DOWN": 0,
+            "NO_TURN": 2945,
+            "TURN_UP": 0
+          },
+          "by_day": {
+            "2026-10-27": {
+              "n": 2945,
+              "macro_f1": 0.3071,
+              "accuracy": 0.854
+            }
+          },
+          "events": {
+            "TURN_DOWN": {
+              "pred_events": 0,
+              "true_events": 206,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "TURN_UP": {
+              "pred_events": 0,
+              "true_events": 224,
+              "precision_tol": 0.0,
+              "recall_tol": 0.0,
+              "f1_tol": 0.0,
+              "false_turn_rate": null,
+              "miss_rate": 1.0
+            },
+            "pred_events_per_1000_bars": 0.0,
+            "true_events_per_1000_bars": 146.01,
+            "tolerance_bars": 0
+          },
+          "delay_minutes": 60
+        }
+      }
+    },
+    "decision": {
+      "n": 1308962,
+      "symbols": 238,
+      "excluded": 7190,
+      "nonoverlap": 17974,
+      "methods": {
+        "model": {
+          "n": 1308962,
+          "per_class": {
+            "SELL": {
+              "precision": 0.3541,
+              "recall": 0.3149,
+              "f1": 0.3334,
+              "support": 148490
+            },
+            "NO_SIGNAL": {
+              "precision": 0.8111,
+              "recall": 0.8326,
+              "f1": 0.8217,
+              "support": 1011950
+            },
+            "BUY": {
+              "precision": 0.3655,
+              "recall": 0.3398,
+              "f1": 0.3522,
+              "support": 148522
+            }
+          },
+          "macro_f1": 0.5024,
+          "accuracy": 0.718,
+          "confusion_matrix": {
+            "labels": [
+              "SELL",
+              "NO_SIGNAL",
+              "BUY"
+            ],
+            "rows_true_cols_pred": [
+              [
+                46766,
+                99889,
+                1835
+              ],
+              [
+                83613,
+                842568,
+                85769
+              ],
+              [
+                1686,
+                96369,
+                50467
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL": 132065,
+            "NO_SIGNAL": 1038826,
+            "BUY": 138071
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.486,
+              "accuracy": 0.7172
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.5112,
+              "accuracy": 0.7152
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.5043,
+              "accuracy": 0.7174
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.5026,
+              "accuracy": 0.7219
+            }
+          },
+          "decision": {
+            "signals": 270136,
+            "no_signal_share": 0.7936,
+            "signal_precision": 0.3599,
+            "opposite_decisions": 3521,
+            "false_decisions": 172903,
+            "false_decision_rate": 0.6401,
+            "signals_per_1000_bars": 206.37,
+            "delay_bars_median": 0.0,
+            "covered_true_runs_share": 0.455
+          }
+        },
+        "rule": {
+          "n": 1308962,
+          "per_class": {
+            "SELL": {
+              "precision": 0.2334,
+              "recall": 0.3035,
+              "f1": 0.2639,
+              "support": 148490
+            },
+            "NO_SIGNAL": {
+              "precision": 0.7919,
+              "recall": 0.7409,
+              "f1": 0.7656,
+              "support": 1011950
+            },
+            "BUY": {
+              "precision": 0.2619,
+              "recall": 0.298,
+              "f1": 0.2788,
+              "support": 148522
+            }
+          },
+          "macro_f1": 0.4361,
+          "accuracy": 0.6411,
+          "confusion_matrix": {
+            "labels": [
+              "SELL",
+              "NO_SIGNAL",
+              "BUY"
+            ],
+            "rows_true_cols_pred": [
+              [
+                45063,
+                99023,
+                4404
+              ],
+              [
+                141795,
+                749788,
+                120367
+              ],
+              [
+                6224,
+                98033,
+                44265
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL": 193082,
+            "NO_SIGNAL": 946844,
+            "BUY": 169036
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.4363,
+              "accuracy": 0.6531
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.4292,
+              "accuracy": 0.6514
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.4418,
+              "accuracy": 0.6168
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.4346,
+              "accuracy": 0.6448
+            }
+          },
+          "decision": {
+            "signals": 362118,
+            "no_signal_share": 0.7234,
+            "signal_precision": 0.2467,
+            "opposite_decisions": 10628,
+            "false_decisions": 272790,
+            "false_decision_rate": 0.7533,
+            "signals_per_1000_bars": 276.65,
+            "delay_bars_median": 0.0,
+            "covered_true_runs_share": 0.4601
+          }
+        },
+        "direction": {
+          "n": 1308962,
+          "per_class": {
+            "SELL": {
+              "precision": 0.2196,
+              "recall": 0.2863,
+              "f1": 0.2485,
+              "support": 148490
+            },
+            "NO_SIGNAL": {
+              "precision": 0.7878,
+              "recall": 0.7266,
+              "f1": 0.756,
+              "support": 1011950
+            },
+            "BUY": {
+              "precision": 0.2393,
+              "recall": 0.2935,
+              "f1": 0.2636,
+              "support": 148522
+            }
+          },
+          "macro_f1": 0.4227,
+          "accuracy": 0.6275,
+          "confusion_matrix": {
+            "labels": [
+              "SELL",
+              "NO_SIGNAL",
+              "BUY"
+            ],
+            "rows_true_cols_pred": [
+              [
+                42512,
+                99915,
+                6063
+              ],
+              [
+                144231,
+                735265,
+                132454
+              ],
+              [
+                6849,
+                98089,
+                43584
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL": 193592,
+            "NO_SIGNAL": 933269,
+            "BUY": 182101
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.4212,
+              "accuracy": 0.6355
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.4144,
+              "accuracy": 0.636
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.4297,
+              "accuracy": 0.6056
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.423,
+              "accuracy": 0.6341
+            }
+          },
+          "decision": {
+            "signals": 375693,
+            "no_signal_share": 0.713,
+            "signal_precision": 0.2292,
+            "opposite_decisions": 12912,
+            "false_decisions": 289597,
+            "false_decision_rate": 0.7708,
+            "signals_per_1000_bars": 287.02,
+            "delay_bars_median": 0.0,
+            "covered_true_runs_share": 0.4435
+          }
+        },
+        "turn": {
+          "n": 1308962,
+          "per_class": {
+            "SELL": {
+              "precision": 0.1311,
+              "recall": 0.0916,
+              "f1": 0.1078,
+              "support": 148490
+            },
+            "NO_SIGNAL": {
+              "precision": 0.7735,
+              "recall": 0.8413,
+              "f1": 0.806,
+              "support": 1011950
+            },
+            "BUY": {
+              "precision": 0.1284,
+              "recall": 0.0905,
+              "f1": 0.1062,
+              "support": 148522
+            }
+          },
+          "macro_f1": 0.34,
+          "accuracy": 0.671,
+          "confusion_matrix": {
+            "labels": [
+              "SELL",
+              "NO_SIGNAL",
+              "BUY"
+            ],
+            "rows_true_cols_pred": [
+              [
+                13599,
+                124915,
+                9976
+              ],
+              [
+                79414,
+                851320,
+                81216
+              ],
+              [
+                10739,
+                124344,
+                13439
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL": 103752,
+            "NO_SIGNAL": 1100579,
+            "BUY": 104631
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.337,
+              "accuracy": 0.6803
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.3422,
+              "accuracy": 0.6702
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.3377,
+              "accuracy": 0.6604
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.3425,
+              "accuracy": 0.6746
+            }
+          },
+          "decision": {
+            "signals": 208383,
+            "no_signal_share": 0.8408,
+            "signal_precision": 0.1298,
+            "opposite_decisions": 20715,
+            "false_decisions": 181345,
+            "false_decision_rate": 0.8702,
+            "signals_per_1000_bars": 159.2,
+            "delay_bars_median": 1.0,
+            "covered_true_runs_share": 0.256
+          }
+        },
+        "no_signal": {
+          "n": 1308962,
+          "per_class": {
+            "SELL": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 148490
+            },
+            "NO_SIGNAL": {
+              "precision": 0.7731,
+              "recall": 1.0,
+              "f1": 0.872,
+              "support": 1011950
+            },
+            "BUY": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 148522
+            }
+          },
+          "macro_f1": 0.2907,
+          "accuracy": 0.7731,
+          "confusion_matrix": {
+            "labels": [
+              "SELL",
+              "NO_SIGNAL",
+              "BUY"
+            ],
+            "rows_true_cols_pred": [
+              [
+                0,
+                148490,
+                0
+              ],
+              [
+                0,
+                1011950,
+                0
+              ],
+              [
+                0,
+                148522,
+                0
+              ]
+            ]
+          },
+          "pred_distribution": {
+            "SELL": 0,
+            "NO_SIGNAL": 1308962,
+            "BUY": 0
+          },
+          "by_day": {
+            "2026-10-24": {
+              "n": 289751,
+              "macro_f1": 0.2927,
+              "accuracy": 0.7826
+            },
+            "2026-10-25": {
+              "n": 339840,
+              "macro_f1": 0.2893,
+              "accuracy": 0.7664
+            },
+            "2026-10-26": {
+              "n": 340744,
+              "macro_f1": 0.2893,
+              "accuracy": 0.7667
+            },
+            "2026-10-27": {
+              "n": 338627,
+              "macro_f1": 0.2917,
+              "accuracy": 0.7781
+            }
+          },
+          "decision": {
+            "signals": 0,
+            "no_signal_share": 1.0,
+            "signal_precision": null,
+            "opposite_decisions": 0,
+            "false_decisions": 0,
+            "false_decision_rate": 0.0,
+            "signals_per_1000_bars": 0.0,
+            "delay_bars_median": null,
+            "covered_true_runs_share": 0.0
+          }
+        }
+      },
+      "nonmissing_by_tf": {
+        "5m": 1130362,
+        "15m": 895741,
+        "1h": 204767
+      }
+    }
+  }
+}

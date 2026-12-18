@@ -2,9 +2,9 @@
 *.png binary
 *.joblib binary
 *.zip binary
-manifests/*.json -text
-reports/*.json -text
-fixtures/*.json -text
+manifests/*.json -text whitespace=cr-at-eol
+reports/*.json -text whitespace=cr-at-eol
+fixtures/*.json -text whitespace=cr-at-eol
 
 src/turn_now.py -text
 configs/acceptance.md -text whitespace=cr-at-eol

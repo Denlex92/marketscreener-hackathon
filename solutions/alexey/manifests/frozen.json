@@ -1,0 +1,6 @@
+{
+  "manifests/model-manifest.json": "da08941110259cc244049d85fb7191260ff438dfc473d4f40ac2715f19f1e33a",
+  "configs/protocol.md": "6871577915d86171d17ce2e9f776da43737a894628d7870863f39d6275ce7bf0",
+  "src/evaluate.py": "134244cca0f1a28df144ae940bc3dcf83a51b18ca793ac6e104b2c17fb3de65f",
+  "src/infer.py": "9977c20d720c11a272e1c1c97570c364e74cc91b7976c2eba6a55dc3df5ebb6b"
+}
