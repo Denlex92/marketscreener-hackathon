@@ -1,0 +1,10 @@
+{
+  "primary": "guard_side",
+  "control": "automatic",
+  "metric": "macro_f1",
+  "audit": "18 Dec 2026 UTC, timed stored windows, fixed after studying 16 and 17. Replay only.",
+  "guard": "Last 120 mature origin minutes. Require 40 directional outcomes and 10 distinct origin minutes. Enable above .18 mean signed probability, disable below .10 or insufficient data. Override if previous 120 min have at least 100 forecasts and mean squared margin above .35.",
+  "fallback": "Strength from the two-stage OHLCV model. Direction only from the sign of the V97 probability margin. Enter .38, hold .32.",
+  "baseline": "Frozen decision from live97 where available. On archives use hybrid97 replay.",
+  "acceptance": "Directional research only. No production switch. Inspect false changes, missed events, ticker bootstrap and paper fills."
+}

@@ -1,0 +1,258 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketScreener · задержка RD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b111b;color:#e9f1fb;font:15px/1.53 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1180px;padding:32px 22px}a,summary{color:#91befd;cursor:pointer}h1{font-size:clamp(26px,4vw,36px);line-height:1.16;margin:12px 0}h2{margin:0 0 8px;font-size:21px}
+p,small{color:#b4c6d9}p{margin:8px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px;margin:12px 0}
+section,.tile{border-radius:13px;border:1px solid #29394e;padding:22px;background:#111b29;margin:18px 0}.tile{background:#17273a;padding:15px;margin:0}
+strong{display:block;font-size:22px;margin:5px 0}.up{color:#56e6bf}.down{color:#ff93a1}.tag{color:#f7ce89}header{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;min-width:860px;width:100%}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #263449;white-space:nowrap}th{font-size:12px;color:#99b2cd}tr>*:first-child{text-align:left}section>.scroll tbody tr:nth-child(2),section>.scroll tbody tr:nth-child(4){background:#192d3e}summary{padding-top:14px}code{color:#8fdbca}@media(max-width:670px){section,main{padding:12px}}
+</style>
+<main><header><b class="up">MARKETSCREENER · 19.12.2026</b><a href="https://github.com/Denlex92/marketscreener-hackathon/tree/feature/rd-latency/solutions/alexey">Исходный код и запуск</a></header>
+<h1>Помогает ли время расчёта RD?</h1>
+<p>Пересчёт записи API с 19.12 11:26:31 до 19.12 11:45:30 МСК. Цены для проверки и выхода из сделок учтены по 19.12 11:58:31. Онлайн-прогнозы от 19.12 11:46:30 ведутся отдельно.</p>
+<div class="grid"><div class="tile">Обучение · 18 декабря<strong>207 окон</strong><small>Разных минут — 78, монет — 4</small></div>
+<div class="tile">Проверка · 19 декабря<strong>149 из 149 окон</strong><small>Разных минут — 20, монет — 8</small></div>
+<div class="tile">Медиана задержки<strong>0,905 → 8,717 с</strong><small>Обучение → утренний поток</small></div></div>
+<section><h2>Как сравнивать строки</h2><p>В каждой паре один и тот же базовый прогноз и одинаковая логистическая регрессия для его корректировки. Вторая строка добавляет один признак — время от получения данных до расчёта RD. Обе версии обучены на одинаковых окнах. Изменение качества измеряем относительно первой строки в паре.</p>
+<p class="tag">В 114 из 149 утренних окон время расчёта превысило максимум обучения (2,414 с). Окна соседних минут перекрываются. Выводы по этому периоду предварительные.</p></section>
+<section><h2>1. Направление · порог 0,2%</h2><p>Рост — 30, снижение — 27, нейтрально — 92.</p>
+    <div class="grid"><div class="tile"><b>Цена и объём</b>
+            <strong class="down">-0,0648 Macro-F1</strong>
+            <small>Задержка изменила 76 из 149 прогнозов</small></div><div class="tile"><b>Цена, объём и RD</b>
+            <strong class="down">-0,1037 Macro-F1</strong>
+            <small>Задержка изменила 80 из 149 прогнозов</small></div></div>
+    <div class="scroll"><table><thead><tr><th>Вариант</th><th>Macro-F1</th>
+    <th>Ложные смены</th><th>Пропущено серий</th><th>В плюс / закрыто</th>
+    <th>Без итога</th><th>USDT</th></tr></thead><tbody><tr><td>Цена и объём · контроль</td>
+    <td>0,3390</td><td>11</td><td>5 / 17</td>
+    <td>6 / 12</td><td>1</td><td class="down">-3,49</td></tr><tr><td>Цена и объём + задержка</td>
+    <td>0,2742</td><td>6</td><td>9 / 17</td>
+    <td>6 / 12</td><td>1</td><td class="up">+2,77</td></tr><tr><td>Цена, объём и RD · контроль</td>
+    <td>0,3884</td><td>23</td><td>6 / 17</td>
+    <td>6 / 12</td><td>0</td><td class="down">-4,25</td></tr><tr><td>Цена, объём и RD + задержка</td>
+    <td>0,2846</td><td>7</td><td>9 / 17</td>
+    <td>6 / 12</td><td>1</td><td class="up">+2,77</td></tr><tr><td>Для сдачи · без RD</td>
+    <td>0,3534</td><td>26</td><td>5 / 17</td>
+    <td>7 / 12</td><td>0</td><td class="down">-4,09</td></tr><tr><td>Исходная с RD</td>
+    <td>0,3536</td><td>24</td><td>5 / 17</td>
+    <td>6 / 12</td><td>0</td><td class="down">-3,77</td></tr><tr><td>Алексей · 35 без RD</td>
+    <td>0,3380</td><td>21</td><td>13 / 17</td>
+    <td>3 / 8</td><td>0</td><td class="down">-1,52</td></tr><tr><td>Алексей · 46 с RD</td>
+    <td>0,3925</td><td>7</td><td>13 / 17</td>
+    <td>2 / 5</td><td>0</td><td class="down">-0,33</td></tr><tr><td>Команда · 78 без RD</td>
+    <td>0,2729</td><td>5</td><td>16 / 17</td>
+    <td>1 / 4</td><td>0</td><td class="down">-1,54</td></tr><tr><td>Команда · 97 с RD</td>
+    <td>0,3962</td><td>6</td><td>12 / 17</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Анна · направление</td>
+    <td>0,3404</td><td>3</td><td>14 / 17</td>
+    <td>1 / 4</td><td>0</td><td class="down">-2,66</td></tr><tr><td>Владимир · dec20</td>
+    <td>0,3706</td><td>20</td><td>13 / 17</td>
+    <td>3 / 8</td><td>1</td><td class="up">+0,40</td></tr><tr><td>Всегда нейтрально</td>
+    <td>0,2545</td><td>0</td><td>17 / 17</td>
+    <td>0 / 0</td><td>0</td><td class="">—</td></tr></tbody></table></div>
+    <details><summary>Остальные стратегии</summary><div class="scroll"><table><thead><tr><th>Вариант</th><th>Macro-F1</th>
+    <th>Ложные смены</th><th>Пропущено серий</th><th>В плюс / закрыто</th>
+    <th>Без итога</th><th>USDT</th></tr></thead><tbody><tr><td>Режим + RD</td>
+    <td>0,4622</td><td>10</td><td>11 / 17</td>
+    <td>3 / 6</td><td>1</td><td class="up">+0,54</td></tr><tr><td>Режим + резерв</td>
+    <td>0,4622</td><td>10</td><td>11 / 17</td>
+    <td>3 / 6</td><td>1</td><td class="up">+0,54</td></tr><tr><td>RD для стороны</td>
+    <td>0,4579</td><td>12</td><td>11 / 17</td>
+    <td>3 / 5</td><td>1</td><td class="up">+3,51</td></tr><tr><td>Гибрид</td>
+    <td>0,4116</td><td>3</td><td>12 / 17</td>
+    <td>3 / 5</td><td>0</td><td class="up">+0,27</td></tr><tr><td>97 + фильтр</td>
+    <td>0,4116</td><td>3</td><td>12 / 17</td>
+    <td>3 / 5</td><td>0</td><td class="up">+0,27</td></tr><tr><td>Ансамбль 25 / 75</td>
+    <td>0,4089</td><td>7</td><td>13 / 17</td>
+    <td>2 / 5</td><td>0</td><td class="down">-0,74</td></tr><tr><td>Проверка разворотом</td>
+    <td>0,4089</td><td>7</td><td>13 / 17</td>
+    <td>2 / 5</td><td>0</td><td class="down">-0,74</td></tr><tr><td>Авторезерв 97 / 78</td>
+    <td>0,3962</td><td>6</td><td>12 / 17</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Авторезерв 97 / 35</td>
+    <td>0,3962</td><td>6</td><td>12 / 17</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Резерв и разворот Анны</td>
+    <td>0,3962</td><td>6</td><td>12 / 17</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Резерв на границе 4ч</td>
+    <td>0,3962</td><td>6</td><td>12 / 17</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Реконструкция · 97</td>
+    <td>0,3623</td><td>4</td><td>12 / 17</td>
+    <td>3 / 4</td><td>0</td><td class="up">+0,73</td></tr><tr><td>Автопороги</td>
+    <td>0,3618</td><td>5</td><td>14 / 17</td>
+    <td>2 / 4</td><td>0</td><td class="down">-0,01</td></tr><tr><td>Паттерны без RD</td>
+    <td>0,3599</td><td>16</td><td>7 / 17</td>
+    <td>8 / 12</td><td>0</td><td class="down">-2,05</td></tr><tr><td>Уровни</td>
+    <td>0,3571</td><td>30</td><td>5 / 17</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,30</td></tr><tr><td>Индикаторы</td>
+    <td>0,3538</td><td>34</td><td>4 / 17</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,32</td></tr><tr><td>Свечи</td>
+    <td>0,3442</td><td>24</td><td>5 / 17</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,51</td></tr><tr><td>Фигуры</td>
+    <td>0,3439</td><td>28</td><td>5 / 17</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,51</td></tr><tr><td>Все паттерны</td>
+    <td>0,3405</td><td>34</td><td>5 / 17</td>
+    <td>6 / 12</td><td>0</td><td class="down">-2,35</td></tr><tr><td>Динамический ансамбль</td>
+    <td>0,3273</td><td>14</td><td>15 / 17</td>
+    <td>2 / 5</td><td>0</td><td class="down">-3,20</td></tr><tr><td>Режим рынка</td>
+    <td>0,3155</td><td>17</td><td>15 / 17</td>
+    <td>3 / 5</td><td>1</td><td class="down">-1,21</td></tr><tr><td>Порог монеты</td>
+    <td>0,3111</td><td>13</td><td>14 / 17</td>
+    <td>3 / 5</td><td>1</td><td class="down">-2,77</td></tr><tr><td>Резерв без RD</td>
+    <td>0,3111</td><td>13</td><td>14 / 17</td>
+    <td>3 / 5</td><td>1</td><td class="down">-2,77</td></tr><tr><td>Модель за 17.12</td>
+    <td>0,3058</td><td>14</td><td>13 / 17</td>
+    <td>5 / 8</td><td>0</td><td class="down">-3,46</td></tr><tr><td>Реконструкция без RD</td>
+    <td>0,2893</td><td>8</td><td>15 / 17</td>
+    <td>1 / 5</td><td>0</td><td class="down">-1,33</td></tr><tr><td>Ансамбль без RD</td>
+    <td>0,2773</td><td>3</td><td>16 / 17</td>
+    <td>1 / 2</td><td>0</td><td class="up">+0,27</td></tr><tr><td>Разворот без RD</td>
+    <td>0,2773</td><td>3</td><td>16 / 17</td>
+    <td>1 / 2</td><td>0</td><td class="up">+0,27</td></tr><tr><td>Пилот 17.12</td>
+    <td>0,2545</td><td>0</td><td>17 / 17</td>
+    <td>0 / 0</td><td>0</td><td class="">—</td></tr><tr><td>Автопороги без RD</td>
+    <td>0,2545</td><td>0</td><td>17 / 17</td>
+    <td>0 / 0</td><td>0</td><td class="">—</td></tr></tbody></table></div></details></section>
+<section><h2>2. Направление · адаптивный порог</h2><p>Рост — 7, снижение — 12, нейтрально — 130.</p>
+    <div class="grid"><div class="tile"><b>Цена и объём</b>
+            <strong class="down">-0,1599 Macro-F1</strong>
+            <small>Задержка изменила 75 из 149 прогнозов</small></div><div class="tile"><b>Цена, объём и RD</b>
+            <strong class="down">-0,0754 Macro-F1</strong>
+            <small>Задержка изменила 42 из 149 прогнозов</small></div></div>
+    <div class="scroll"><table><thead><tr><th>Вариант</th><th>Macro-F1</th>
+    <th>Ложные смены</th><th>Пропущено серий</th><th>В плюс / закрыто</th>
+    <th>Без итога</th><th>USDT</th></tr></thead><tbody><tr><td>Цена и объём · контроль</td>
+    <td>0,4454</td><td>40</td><td>3 / 7</td>
+    <td>4 / 10</td><td>1</td><td class="up">+4,59</td></tr><tr><td>Цена и объём + задержка</td>
+    <td>0,2855</td><td>23</td><td>3 / 7</td>
+    <td>6 / 11</td><td>2</td><td class="up">+3,55</td></tr><tr><td>Цена, объём и RD · контроль</td>
+    <td>0,1891</td><td>25</td><td>3 / 7</td>
+    <td>6 / 13</td><td>2</td><td class="up">+0,22</td></tr><tr><td>Цена, объём и RD + задержка</td>
+    <td>0,1138</td><td>13</td><td>4 / 7</td>
+    <td>4 / 13</td><td>2</td><td class="down">-2,22</td></tr><tr><td>Для сдачи · без RD</td>
+    <td>0,2124</td><td>29</td><td>2 / 7</td>
+    <td>7 / 12</td><td>0</td><td class="down">-4,09</td></tr><tr><td>Исходная с RD</td>
+    <td>0,2399</td><td>27</td><td>2 / 7</td>
+    <td>6 / 12</td><td>0</td><td class="down">-3,77</td></tr><tr><td>Алексей · 35 без RD</td>
+    <td>0,3990</td><td>23</td><td>4 / 7</td>
+    <td>3 / 8</td><td>0</td><td class="down">-1,52</td></tr><tr><td>Алексей · 46 с RD</td>
+    <td>0,3309</td><td>7</td><td>6 / 7</td>
+    <td>2 / 5</td><td>0</td><td class="down">-0,33</td></tr><tr><td>Команда · 78 без RD</td>
+    <td>0,3627</td><td>9</td><td>6 / 7</td>
+    <td>1 / 4</td><td>0</td><td class="down">-1,54</td></tr><tr><td>Команда · 97 с RD</td>
+    <td>0,2661</td><td>6</td><td>7 / 7</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Анна · направление</td>
+    <td>0,2850</td><td>0</td><td>7 / 7</td>
+    <td>1 / 4</td><td>0</td><td class="down">-2,66</td></tr><tr><td>Владимир · dec20</td>
+    <td>0,4653</td><td>21</td><td>4 / 7</td>
+    <td>3 / 8</td><td>1</td><td class="up">+0,40</td></tr><tr><td>Всегда нейтрально</td>
+    <td>0,3106</td><td>0</td><td>7 / 7</td>
+    <td>0 / 0</td><td>0</td><td class="">—</td></tr></tbody></table></div>
+    <details><summary>Остальные стратегии</summary><div class="scroll"><table><thead><tr><th>Вариант</th><th>Macro-F1</th>
+    <th>Ложные смены</th><th>Пропущено серий</th><th>В плюс / закрыто</th>
+    <th>Без итога</th><th>USDT</th></tr></thead><tbody><tr><td>Режим + RD</td>
+    <td>0,4956</td><td>12</td><td>2 / 7</td>
+    <td>3 / 6</td><td>1</td><td class="up">+0,54</td></tr><tr><td>Режим + резерв</td>
+    <td>0,4956</td><td>12</td><td>2 / 7</td>
+    <td>3 / 6</td><td>1</td><td class="up">+0,54</td></tr><tr><td>RD для стороны</td>
+    <td>0,4866</td><td>13</td><td>2 / 7</td>
+    <td>3 / 5</td><td>1</td><td class="up">+3,51</td></tr><tr><td>Динамический ансамбль</td>
+    <td>0,4175</td><td>11</td><td>5 / 7</td>
+    <td>2 / 5</td><td>0</td><td class="down">-3,20</td></tr><tr><td>Режим рынка</td>
+    <td>0,4018</td><td>14</td><td>5 / 7</td>
+    <td>3 / 5</td><td>1</td><td class="down">-1,21</td></tr><tr><td>Ансамбль без RD</td>
+    <td>0,3895</td><td>3</td><td>6 / 7</td>
+    <td>1 / 2</td><td>0</td><td class="up">+0,27</td></tr><tr><td>Разворот без RD</td>
+    <td>0,3895</td><td>3</td><td>6 / 7</td>
+    <td>1 / 2</td><td>0</td><td class="up">+0,27</td></tr><tr><td>Порог монеты</td>
+    <td>0,3743</td><td>10</td><td>4 / 7</td>
+    <td>3 / 5</td><td>1</td><td class="down">-2,77</td></tr><tr><td>Резерв без RD</td>
+    <td>0,3743</td><td>10</td><td>4 / 7</td>
+    <td>3 / 5</td><td>1</td><td class="down">-2,77</td></tr><tr><td>Реконструкция без RD</td>
+    <td>0,3603</td><td>10</td><td>6 / 7</td>
+    <td>1 / 5</td><td>0</td><td class="down">-1,33</td></tr><tr><td>Модель за 17.12</td>
+    <td>0,3552</td><td>17</td><td>4 / 7</td>
+    <td>5 / 8</td><td>0</td><td class="down">-3,46</td></tr><tr><td>Пилот 17.12</td>
+    <td>0,3106</td><td>0</td><td>7 / 7</td>
+    <td>0 / 0</td><td>0</td><td class="">—</td></tr><tr><td>Автопороги без RD</td>
+    <td>0,3106</td><td>0</td><td>7 / 7</td>
+    <td>0 / 0</td><td>0</td><td class="">—</td></tr><tr><td>Ансамбль 25 / 75</td>
+    <td>0,3102</td><td>7</td><td>6 / 7</td>
+    <td>2 / 5</td><td>0</td><td class="down">-0,74</td></tr><tr><td>Проверка разворотом</td>
+    <td>0,3102</td><td>7</td><td>6 / 7</td>
+    <td>2 / 5</td><td>0</td><td class="down">-0,74</td></tr><tr><td>Автопороги</td>
+    <td>0,2875</td><td>7</td><td>7 / 7</td>
+    <td>2 / 4</td><td>0</td><td class="down">-0,01</td></tr><tr><td>Гибрид</td>
+    <td>0,2725</td><td>5</td><td>7 / 7</td>
+    <td>3 / 5</td><td>0</td><td class="up">+0,27</td></tr><tr><td>97 + фильтр</td>
+    <td>0,2725</td><td>5</td><td>7 / 7</td>
+    <td>3 / 5</td><td>0</td><td class="up">+0,27</td></tr><tr><td>Реконструкция · 97</td>
+    <td>0,2677</td><td>4</td><td>7 / 7</td>
+    <td>3 / 4</td><td>0</td><td class="up">+0,73</td></tr><tr><td>Авторезерв 97 / 78</td>
+    <td>0,2661</td><td>6</td><td>7 / 7</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Авторезерв 97 / 35</td>
+    <td>0,2661</td><td>6</td><td>7 / 7</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Резерв и разворот Анны</td>
+    <td>0,2661</td><td>6</td><td>7 / 7</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Резерв на границе 4ч</td>
+    <td>0,2661</td><td>6</td><td>7 / 7</td>
+    <td>3 / 6</td><td>0</td><td class="down">-1,10</td></tr><tr><td>Уровни</td>
+    <td>0,2622</td><td>32</td><td>2 / 7</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,30</td></tr><tr><td>Свечи</td>
+    <td>0,2396</td><td>27</td><td>2 / 7</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,51</td></tr><tr><td>Фигуры</td>
+    <td>0,2380</td><td>29</td><td>2 / 7</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,51</td></tr><tr><td>Все паттерны</td>
+    <td>0,2349</td><td>37</td><td>2 / 7</td>
+    <td>6 / 12</td><td>0</td><td class="down">-2,35</td></tr><tr><td>Индикаторы</td>
+    <td>0,2286</td><td>37</td><td>1 / 7</td>
+    <td>5 / 12</td><td>0</td><td class="down">-4,32</td></tr><tr><td>Паттерны без RD</td>
+    <td>0,2201</td><td>22</td><td>3 / 7</td>
+    <td>8 / 12</td><td>0</td><td class="down">-2,05</td></tr></tbody></table></div></details></section>
+<section><h2>Что изменилось в сигналах</h2>
+    <p>На записи с фиксированным порогом модель на ценах и объёме выбрала снижение 51 раз.
+    После добавления задержки — 95 раз. Всего было 149 сигналов, включая нейтральные.
+    Вариант, который также учитывает значение RD, изменил число прогнозов снижения с 37 до 95.</p>
+    <p>После нормировки 114 значений задержки достигли верхнего ограничения, ещё 22 — нижнего.
+    Поэтому на этих данных признак часто даёт одинаковую поправку разным окнам. Нужен более длинный период для оценки устойчивости.</p></section><section><h2>Онлайн с 19.12 11:46:30 МСК</h2>
+    <p>Срез на 19.12 13:43:01. Подтверждено 329 из 428 прогнозов.
+    Разных минут с подтверждёнными исходами — 57. Медиана времени расчёта — 2,725 с.
+    Прогнозы зафиксированы до получения следующих свечей. У каждого варианта отдельный виртуальный счёт.</p><h3>Фиксированный порог</h3><div class="scroll"><table><thead><tr><th>Вариант</th><th>Macro-F1</th>
+    <th>Ложные смены</th><th>Пропущено серий</th><th>В плюс / закрыто</th>
+    <th>Без итога</th><th>USDT</th></tr></thead><tbody><tr><td>Цена и объём · контроль</td>
+    <td>0,3343</td><td>12</td><td>22 / 44</td>
+    <td>13 / 28</td><td>8</td><td class="down">-3,66</td></tr><tr><td>Цена и объём + задержка</td>
+    <td>0,3698</td><td>11</td><td>25 / 44</td>
+    <td>13 / 28</td><td>8</td><td class="down">-2,74</td></tr><tr><td>Цена, объём и RD · контроль</td>
+    <td>0,4300</td><td>34</td><td>23 / 44</td>
+    <td>11 / 24</td><td>7</td><td class="down">-3,83</td></tr><tr><td>Цена, объём и RD + задержка</td>
+    <td>0,4320</td><td>18</td><td>26 / 44</td>
+    <td>12 / 24</td><td>9</td><td class="down">-1,65</td></tr><tr><td>Владимир · dec20</td>
+    <td>0,3450</td><td>57</td><td>39 / 44</td>
+    <td>7 / 17</td><td>3</td><td class="down">-0,64</td></tr><tr><td>Алексей · 35 без RD</td>
+    <td>0,3522</td><td>36</td><td>39 / 44</td>
+    <td>3 / 13</td><td>3</td><td class="down">-4,25</td></tr><tr><td>Для сдачи · без RD</td>
+    <td>0,4683</td><td>33</td><td>15 / 44</td>
+    <td>12 / 25</td><td>7</td><td class="down">-4,67</td></tr><tr><td>Анна · направление</td>
+    <td>0,3045</td><td>6</td><td>41 / 44</td>
+    <td>2 / 6</td><td>4</td><td class="up">+0,14</td></tr></tbody></table></div><h3>Адаптивный порог</h3><div class="scroll"><table><thead><tr><th>Вариант</th><th>Macro-F1</th>
+    <th>Ложные смены</th><th>Пропущено серий</th><th>В плюс / закрыто</th>
+    <th>Без итога</th><th>USDT</th></tr></thead><tbody><tr><td>Цена и объём · контроль</td>
+    <td>0,3320</td><td>80</td><td>16 / 20</td>
+    <td>7 / 22</td><td>7</td><td class="down">-5,21</td></tr><tr><td>Цена и объём + задержка</td>
+    <td>0,2655</td><td>51</td><td>8 / 20</td>
+    <td>8 / 28</td><td>10</td><td class="down">-1,88</td></tr><tr><td>Цена, объём и RD · контроль</td>
+    <td>0,0545</td><td>34</td><td>15 / 20</td>
+    <td>9 / 35</td><td>11</td><td class="down">-7,50</td></tr><tr><td>Цена, объём и RD + задержка</td>
+    <td>0,0558</td><td>36</td><td>12 / 20</td>
+    <td>10 / 35</td><td>11</td><td class="down">-12,59</td></tr><tr><td>Владимир · dec20</td>
+    <td>0,3728</td><td>57</td><td>17 / 20</td>
+    <td>7 / 17</td><td>3</td><td class="down">-0,64</td></tr><tr><td>Алексей · 35 без RD</td>
+    <td>0,4408</td><td>40</td><td>14 / 20</td>
+    <td>3 / 13</td><td>3</td><td class="down">-4,25</td></tr><tr><td>Для сдачи · без RD</td>
+    <td>0,2581</td><td>64</td><td>10 / 20</td>
+    <td>12 / 25</td><td>7</td><td class="down">-4,67</td></tr><tr><td>Анна · направление</td>
+    <td>0,2993</td><td>10</td><td>20 / 20</td>
+    <td>2 / 6</td><td>4</td><td class="up">+0,14</td></tr></tbody></table></div></section>
+<section><h2>Методика</h2><p>Использовано <code>computedAt − receivedAt</code> последней закрытой свечи в первом полученном окне. В интервал может входить ожидание очереди. Время после закрытия свечи и длительность HTTP-запроса измеряются отдельно. На вход подаётся логарифм единицы плюс задержка в секундах, нормированный на обучении и ограниченный тремя стандартными отклонениями.</p>
+<p>Фиксированная разметка требует семи закрытий за границей 0,2% за десять минут, включая последнее. У адаптивной граница зависит от волатильности и шага цены. Для обеих целей прогнозы на одной минуте сравниваются по одной и той же монете. Ложная смена — переключение при неизменной метке. Серия пропущена, если правильной стороны не было ни разу.</p>
+<p>Виртуальный вход на 100 USDT по открытию t+2, выход по открытию t+12. Комиссия 0,06% и проскальзывание 0,02% списываются на каждой стороне. Повторный вход на том же инструменте до выхода запрещён. В итог входят только закрытые сделки. Позиции без цены выхода и ожидающие исполнения показаны отдельно. Общего лимита капитала, финансирования, ликвидаций и реальных ордеров нет.</p></section></main></html>

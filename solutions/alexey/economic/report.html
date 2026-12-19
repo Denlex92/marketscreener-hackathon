@@ -1,0 +1,85 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketScreener · Фильтр затрат</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,3vw,48px) 60px;max-width:1510px;background:#0b141f;color:#edf4ff;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}a{color:#7ed4ff;text-decoration:none}a:hover{text-decoration:underline}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{font-weight:600}header b{color:#61dbc2}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.03em;margin:19px 0 0}h2{font-size:18px;margin:0}p,.muted,small{color:#a7bacd;margin:8px 0 14px}small{font-size:13px}select,button{background:#1b3045;border-radius:8px;padding:8px 11px;color:inherit;font:inherit;border:1px solid #334961;max-width:100%;cursor:pointer}select:hover,button:hover{border-color:#85bdea}label{max-width:100%;display:grid;gap:5px;color:#c5d5e5;font-size:14px}
+section,details,.tile{padding:18px;border:1px solid #253a4e;background:#111f2e;border-radius:14px;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{margin:0;border-top:3px solid #4f789b}.tile strong{font-size:clamp(21px,2.1vw,30px);display:block;margin:4px 0}.tile div{color:#b6c8dc}.good{color:#5cddbb}.bad{color:#ff998b}.warm{color:#ffc792}.note{border-left:3px solid #ffc792;padding:0 12px;color:#d4e3f2;margin:16px 0}.scroll{overflow:auto;max-height:520px;margin-top:12px}table{border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #243749;text-align:right}th{position:sticky;top:0;background:#1a2c3f;color:#c4d6eb;z-index:1;font-size:12px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#132435}th:first-child{z-index:3}tbody tr:hover td,tr.selected td{background:#203953}#rank tbody tr,#rank th,summary{cursor:pointer}tr.selected td:first-child{color:#65dfbf}svg{display:block;width:100%}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.charts b{display:block;margin:8px 0}.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}.raw{color:#b3b0ff}.eco{color:#52e0b7}.compact{margin:0}.controls{justify-content:flex-start;align-items:flex-end;margin:19px 0}.controls span{margin-bottom:8px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}section,.tile,details{padding:12px}}@media(max-width:460px){.grid{grid-template-columns:1fr}td:first-child,th:first-child{position:static}label{width:100%}}
+</style>
+<header><b>MarketScreener &nbsp; / &nbsp; 1 мин</b><a href="http://127.0.0.1:8797/">К онлайн-счетам →</a></header>
+<h1>Покрывает ли движение расходы на сделку?</h1>
+<p>Сравнение одной и той же стратегии до и после фильтра. Вход разрешён, когда оценка движения в сторону прогноза превышает примерно 0,16% за вход и выход вместе.</p>
+<nav class="controls"><label>Период<select id="period" aria-label="Период"></select></label><label>Стратегия<select id="model" aria-label="Стратегия"></select></label><span class="muted" id="sample"></span></nav>
+<div class="grid" id="tiles"></div>
+<div class="note" id="notice"></div>
+<section><h2>Что изменилось на выбранном отрезке</h2><div class="scroll"><table id="metrics"></table></div><p id="effects"></p>
+<details class="compact"><summary>Какие сделки исчезли и какие появились</summary><p id="ledger"></p><small>Позиция занимает инструмент на 10 минут. Отказ от входа может освободить место для другого сигнала, а его исполнение может сдвинуть дальнейшие сделки. Итоги включают только закрытые позиции. Для позиций без цены выхода или объёма результат остаётся неизвестным.</small></details></section>
+<section><div class="row"><h2>Динамика ошибок</h2><select aria-label="Интервал графиков" id="time"></select></div>
+<div class="legend"><span class="raw">● Исходная модель</span><span class="eco">● С фильтром</span></div>
+<div class="charts"><div><b>Ложные переключения на 1 000 соседних минут</b><div id="flips"></div></div><div><b>Пропущенные движения, %</b><div id="misses"></div></div></div>
+<small>Графики охватывают выбранный архив целиком. Каждая точка рассчитана заново за час или день UTC. Разрыв линии означает отсутствие данных. Значения доступны при наведении.</small></section>
+<section><div class="row"><h2>Сравнение со всеми моделями</h2><span class="muted" id="count"></span></div>
+<div class="scroll"><table id="rank"></table></div>
+<p class="compact">Выберите строку для разбора модели. Нажмите на заголовок для сортировки. Звёздочка означает пересечение с обучением или настройкой одного из компонентов.</p></section>
+<section><h2>Одна стратегия на разных периодах</h2><div class="scroll"><table id="calendar"></table></div><small>Периоды пересекаются. Складывать их итоги нельзя. Данные за ноябрь недоступны.</small></section>
+<details><summary>Как устроена проверка</summary>
+<p>За основу взяты опубликованные либо воспроизведённые сигналы направления. Оценка строится по всем предшествующим ненулевым прогнозам той же модели с известными ценами и объёмами исполнения, даже когда фильтр отказался от сделки. История охватывает последние три часа по времени выхода. При задержке пакета результат используется только с момента фактического получения.</p>
+<p>Для старта нужны 20 примеров из 10 разных минут. Модель объединяет монеты, учитывает режим рынка и волатильность по последним 64 закрытым свечам. Доходность для оценки ограничена диапазоном ±2%. Реальные в симуляции прибыли и убытки не обрезаются. Параметры выбраны вручную. Соседние наблюдения зависимы.</p>
+<p>Отклонённый сигнал переводится в нейтральное решение, исходный прогноз сохраняется. Ложное переключение означает смену решения при прежней целевой метке на соседних минутах. Пропущено движение, если ни одна минута непрерывной серии не получила правильный знак. Macro-F1 учитывает все три класса одинаково. Закрытие позиций не зависит от новых сигналов фильтра.</p>
+<p>На один вход выделено 100 USDT. Вход по открытию t+2 и выход по открытию t+12. Комиссия 0,06% и проскальзывание 0,02% от каждой стороны. Общий капитал не ограничен. Финансирование и ликвидации не учитываются. Исследование историческое. Июль и сентябрь показывают перенос назад. На 18 декабря использованы снимки журнала с перерывами, основная запись ограничена 21:29 МСК. Анна появилась позже, поэтому её оценки доступны на общем подмножестве. Онлайн-счета ведутся отдельно.</p></details>
+<script>
+const days=__periods__,models=__names__,rows=__rows__,points=__points__
+const $=i=>document.getElementById(i),fmt=(x,n=0)=>x==null?'—':x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}),pct=x=>x==null?'—':fmt(100*x,1)+'%',delta=(x,n=0,sign=1)=>x==null?'—':'<span class="'+(x*sign>0?'good':x*sign<0?'bad':'')+'">'+(x>0?'+':'')+fmt(x,n)+'</span>'
+const options=(id,entries)=>$(id).replaceChildren(...Object.entries(entries).map(([v,n])=>new Option(n,v)))
+options('period',days);$('period').value='dec16plus'
+options('time',{july:'Июль · дни',sep:'Сентябрь · дни',oct:'Октябрь · дни',dec:'13–17 декабря · часы',live_cost:'18 декабря · часы'})
+let key='regime_backup',sort='eco_net',direction=-1
+function table(id,head,body,keys=[]){
+ $(id).innerHTML='<thead><tr>'+head.map((x,i)=>'<th data-i="'+i+'">'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map((row,i)=>'<tr data-key="'+(keys[i]||'')+'" class="'+(keys[i]===key?'selected':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+function timeline(){
+ const part=$('time').value,list=points.filter(r=>r.part===part&&r.model===key),hour=part==='dec'||part==='live_cost',step=hour?3600000:86400000
+ const ts=r=>Date.parse(r.utc.replace(' ','T')),start=Math.min(...list.map(ts)),end=Math.max(...list.map(ts))
+ for(const [id,k] of [['flips','false_1000'],['misses','miss_rate']]){
+ const pc=id==='misses',usable=r=>pc?r.events:r.pairs,v=r=>r[k]*(pc?100:1),max=pc?100:Math.ceil(Math.max(1,...list.map(v))/20)*20
+ if(!list.some(usable)){$(id).innerHTML='<p>Нет наблюдений для расчёта</p>';continue}
+ let svg='<svg viewBox="0 0 540 225" role="img" aria-label="'+(pc?'Пропущенные движения':'Ложные смены')+'">'
+ for(let i=0;i<5;i++){let y=186-i*42;svg+='<path stroke="#334359" d="M43 '+y+'H520"/><text y="'+(y+4)+'" x="35" text-anchor="end" fill="#aec1d6" font-size="12">'+fmt(max*i/4)+'</text>'}
+ for(const [kind,color] of [['raw','#b3b0ff'],['eco','#52e0b7']]){
+ let prev
+ for(const x of list.filter(r=>r.kind===kind)){
+ if(!usable(x)){prev=null;continue}
+ let xx=43+(ts(x)-start)/Math.max(1,end-start)*477,yy=186-168*v(x)/max
+ if(prev&&ts(x)-prev.t===step)svg+='<path stroke="'+color+'" stroke-width="2" fill="none" d="M'+prev.x+' '+prev.y+' L'+xx+' '+yy+'"/>'
+ svg+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(kind==='eco'?2.8:4)+'" fill="'+color+'"><title>'+(kind==='eco'?'С фильтром':'Без фильтра')+' · '+x.utc.slice(0,16)+' UTC · '+fmt(v(x),1)+'</title></circle>';prev={t:ts(x),x:xx,y:yy}
+ }}
+ for(let i=0;i<3;i++){let dt=new Date(start+Math.round((end-start)/step*i/2)*step).toISOString();svg+='<text x="'+(43+i*238.5)+'" text-anchor="'+['start','middle','end'][i]+'" y="211" fill="#aec1d6" font-size="12">'+dt.slice(8,10)+'.'+dt.slice(5,7)+(hour?' '+dt.slice(11,16):'')+'</text>'}
+ $(id).innerHTML=svg+'</svg>'
+ }}
+const rankCols={name:'Модель',raw_net:'До, USDT',eco_net:'После, USDT',delta_net:'Δ итога',eco_trades:'Закрыто',per_trade_delta:'Δ на сделку',delta_false:'Δ ложных',delta_missed:'Δ пропусков',eco_macro_f1:'F1 после',delta_macro_f1:'Δ F1'}
+function render(){
+ const p=$('period').value,block=rows.filter(x=>x.period===p)
+ if(!block.some(x=>x.model===key))key='regime_backup'
+ options('model',Object.fromEntries(Object.entries(models).filter(([k])=>block.some(x=>x.model===k))))
+ $('model').value=key
+ const r=block.find(x=>x.model===key)
+ $('sample').textContent=fmt(r.raw_n)+' окон · '+r.raw_symbols+' монет · движений '+fmt(r.raw_events)
+ $('count').textContent=block.length+' пар · '+days[p]
+ const tiles=[['Итог, USDT','net',2,1],['На сделку, USDT','per_trade',3,1],['Ложные смены','false',0,-1],['Пропущенные движения','missed',0,-1]]
+ $('tiles').innerHTML=tiles.map(([title,k,n,sign])=>{
+ const a=r['raw_'+k],b=r['eco_'+k]
+ return '<div class="tile"><div>'+title+'</div><strong>'+fmt(b,n)+'</strong><small>До '+fmt(a,n)+' &nbsp; · &nbsp; Δ '+delta(a==null||b==null?null:b-a,n,sign)+'</small></div>'}).join('')
+ $('notice').textContent=(r.eco_trades===0?'После фильтра нет закрытых сделок. Нулевой итог не подтверждает качество отбора. ':r.delta_net>0&&r.per_trade_delta<0?'Суммарный результат лучше, средний результат сделки хуже. Сделок стало меньше. ':r.delta_net<0&&r.per_trade_delta>0?'Средняя сделка стала лучше, но общий результат снизился. ':'')+(p.startsWith('dec18')?'Запись потока короткая. Часть сигналов пришлась на накопление истории. ':'')+(r.overlap?'Есть пересечение с обучением. ':'')+'Из '+fmt(r.raw_signals)+' сигналов осталось '+fmt(r.eco_signals)+'. Недостаточно истории для '+fmt(r.warmup)+', порог не пройден для '+fmt(r.below_cost)+'.'
+ table('metrics',['Решение','Macro-F1','Ложные / 1 тыс.','Пропуски','Закрыто','В плюс','Без выхода','До расходов','Расходы','Итого, USDT','Просадка'],['raw_','eco_'].map((k,i)=>[i?'С фильтром':'Исходное',fmt(r[k+'macro_f1'],4),fmt(r[k+'false_1000'],1),pct(r[k+'miss_rate']),fmt(r[k+'trades']),fmt(r[k+'wins']),fmt(r[k+'unpriced']),fmt(r[k+'net']+r[k+'costs'],2),fmt(r[k+'costs'],2),fmt(r[k+'net'],2),fmt(r[k+'drawdown'],2)]))
+ $('effects').textContent='Ложных смен убрано '+fmt(r.removed)+', добавлено '+fmt(r.added)+'. Дополнительно пропущено движений '+fmt(r.delta_missed)+'. С фильтром распознано '+fmt(r.raw_events-r.eco_missed)+' из '+fmt(r.raw_events)+'.'
+ $('ledger').textContent='Из исходных закрытых сделок фильтр напрямую заблокировал убыточных '+fmt(r.blocked_losses)+', прибыльных '+fmt(r.blocked_wins)+', нулевых '+fmt(r.blocked_flat)+'. Их общий итог был '+fmt(r.blocked_net,2)+' USDT. Другие входы вытеснили ещё '+fmt(r.displaced)+' сделок с итогом '+fmt(r.displaced_net,2)+' USDT. Появилось '+fmt(r.new_entries)+' новых закрытых сделок с итогом '+fmt(r.new_net,2)+' USDT.'
+ block.sort((a,b)=>a[sort]==null?1:b[sort]==null?-1:direction*(sort==='name'?a.name.localeCompare(b.name):a[sort]-b[sort]))
+ table('rank',Object.entries(rankCols).map(([k,n])=>n+(sort===k?(direction>0?' ↑':' ↓'):'')),block.map(x=>[x.name+(x.overlap?' *':''),fmt(x.raw_net,2),fmt(x.eco_net,2),delta(x.delta_net,2),fmt(x.eco_trades),delta(x.per_trade_delta,3),delta(x.delta_false,0,-1),delta(x.delta_missed,0,-1),fmt(x.eco_macro_f1,4),delta(x.delta_macro_f1,4)]),block.map(x=>x.model))
+ const seq=Object.keys(days).map(d=>rows.find(x=>x.model===key&&x.period===d)).filter(Boolean)
+ table('calendar',['Период','До, USDT','После, USDT','Δ итога','Закрыто до → после','Ложные до → после','Пропуски до → после','F1 до → после'],seq.map(x=>[days[x.period]+(x.overlap?' *':''),fmt(x.raw_net,2),fmt(x.eco_net,2),delta(x.delta_net,2),...['trades','false','missed','macro_f1'].map(k=>fmt(x['raw_'+k],k==='macro_f1'?4:0)+' → '+fmt(x['eco_'+k],k==='macro_f1'?4:0))]))
+ timeline()
+}
+$('model').onchange=e=>{key=e.target.value;render()}
+$('period').onchange=()=>{let p=$('period').value;$('time').value=p.startsWith('dec18')?'live_cost':p.startsWith('dec')?'dec':p;render()}
+$('rank').onclick=e=>{let k=Object.keys(rankCols)[e.target.dataset.i],row=e.target.closest('tr')?.dataset.key;if(k){direction=k===sort?-direction:-1;sort=k;render()}else if(row){key=row;render();$('period').scrollIntoView({block:'center'})}}
+$('time').onchange=timeline;$('period').onchange()
+</script></html>

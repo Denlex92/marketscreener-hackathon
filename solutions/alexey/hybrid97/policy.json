@@ -1,0 +1,16 @@
+{
+  "primary": "V97_RD",
+  "backup": "V97_clean",
+  "primary_enter": 0.65,
+  "primary_hold": 0.55,
+  "backup_enter": 0.45,
+  "backup_hold": 0.40,
+  "stack_threshold": 0.17,
+  "rd_max_age_exclusive_minutes": 5,
+  "gate": "When dec20 votes neutral, defer the first minute of a new V97 direction by one minute. Never prolong a wait. No gate on backup.",
+  "guard": "rdnext.guard.Guard, compare ungated V97 against V97_clean, pool t-249 through t-10",
+  "age_replay": "assume fresh unless explicitly testing delay; no receipt time in archive",
+  "periods": ["july","sep","oct","dec"],
+  "baseline": "automatic",
+  "stack_hash": "49962e6e0f99ad77dc207aed7acf31a75dd843a2625bc1b21a74253a22fd6bcd"
+}

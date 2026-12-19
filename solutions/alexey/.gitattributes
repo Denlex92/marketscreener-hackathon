@@ -8,3 +8,4 @@ fixtures/*.json -text whitespace=cr-at-eol
 
 src/turn_now.py -text
 configs/acceptance.md -text whitespace=cr-at-eol
+rdlatency/release.json -text whitespace=cr-at-eol

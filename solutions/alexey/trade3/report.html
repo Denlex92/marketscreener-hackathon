@@ -1,0 +1,101 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketScreener · Три способа управления сделкой</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px clamp(14px,3vw,48px) 60px;max-width:1510px;background:#0b141f;color:#edf4ff;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}a{color:#7ed4ff;text-decoration:none}a:hover{text-decoration:underline}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{font-weight:600}header b{color:#61dbc2}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.03em;margin:19px 0 0}h2{font-size:18px;margin:0}p,.muted,small{color:#a7bacd;margin:8px 0 14px}small{font-size:13px}select,button{background:#1b3045;border-radius:8px;padding:8px 11px;color:inherit;font:inherit;border:1px solid #334961;max-width:100%;cursor:pointer}select:hover,button:hover{border-color:#85bdea}label{max-width:100%;display:grid;gap:5px;color:#c5d5e5;font-size:14px}
+section,details,.tile{padding:18px;border:1px solid #253a4e;background:#111f2e;border-radius:14px;margin:15px 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{margin:0;border-top:3px solid #4f789b}.tile strong{font-size:clamp(21px,2.1vw,30px);display:block;margin:4px 0}.tile div{color:#b6c8dc}.good{color:#5cddbb}.bad{color:#ff998b}.warm{color:#ffc792}.note{border-left:3px solid #ffc792;padding:0 12px;color:#d4e3f2;margin:16px 0}.scroll{overflow:auto;max-height:520px;margin-top:12px}table{border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap;width:100%}td,th{padding:10px 12px;border-bottom:1px solid #243749;text-align:right}th{position:sticky;top:0;background:#1a2c3f;color:#c4d6eb;z-index:1;font-size:12px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#132435}th:first-child{z-index:3}tbody tr:hover td,tr.selected td{background:#203953}#rank tbody tr,#rank th,summary{cursor:pointer}tr.selected td:first-child{color:#65dfbf}svg{display:block;width:100%}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.charts b{display:block;margin:8px 0}.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}.raw{color:#b3b0ff}.eco{color:#52e0b7}.compact{margin:0}.controls{justify-content:flex-start;align-items:flex-end;margin:19px 0}.controls span{margin-bottom:8px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}section,.tile,details{padding:12px}}@media(max-width:460px){.grid{grid-template-columns:1fr}td:first-child,th:first-child{position:static}label{width:100%}}
+
+.grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.tile{padding:14px}.tile strong{font-size:23px}.tile span{font-size:13px}.tile div{font-weight:600;min-height:44px}.legend span{font-size:14px}
+</style>
+<header><b>MarketScreener &nbsp; / &nbsp; 1 мин</b><a href="http://127.0.0.1:8797/">К онлайн-счетам →</a></header>
+<h1>Три способа управления сделкой</h1>
+<p>Один исходный прогноз и пять отдельных счетов. Сравнение после комиссии и проскальзывания. Итоги в USDT по закрытым позициям.</p>
+<nav class="controls"><label>Период<select id="period" aria-label="Период"></select></label><label>Базовая модель<select id="model" aria-label="Базовая модель"></select></label><label>С чем сравнить<select id="base" aria-label="Контроль"><option value="raw">Исходная модель</option><option value="eco">Прежний фильтр</option></select></label><span id="n" class="muted"></span></nav>
+<div class="grid" id="tiles"></div><div class="note" id="notice"></div>
+<section><h2>Сделки и расходы</h2><div class="scroll"><table id="deals"></table></div><p id="matched"></p><small>Проверка при одинаковом объёме заменяет размер каждого входа средней суммой по тем же закрытым сделкам. Так можно отделить эффект выбора размера от эффекта уменьшения вложений. У сделки без выхода неизвестны цена или объём, её результат в итог не включён.</small></section>
+<section><h2>Ложные переключения и пропуски</h2><div class="scroll"><table id="mistakes"></table></div>
+<p class="compact">¹ Число отклонённых сигналов до накопления истории. Фильтры переводят отклонённое направление в нейтральное решение. Переменный размер сохраняет исходные сигналы. Пропущено движение, если ни одна минута непрерывной серии не получила правильный знак. Ложная смена означает изменение решения при неизменной метке на соседних минутах.</p>
+<div class="row"><h2>Динамика ошибок</h2><select aria-label="Интервал графиков" id="time"></select></div>
+<div class="legend" id="legend"></div>
+<div class="charts"><div><b>Ложные смены на 1 000 соседних минут</b><div id="flips"></div></div><div><b>Пропущенные движения, %</b><div id="misses"></div></div></div>
+<small>Точки пересчитаны по дням или часам UTC внутри выбранного архива. Разрыв линии означает отсутствие данных. Значения доступны при наведении. Пропуски не суммируются по часам.</small></section>
+<section><h2>Что изменилось в декабре</h2>
+<p>В ответах организаторов от 16 декабря, стр. 2, пункт 2, указано, что старший бар в старых CSV мог учитываться с начала интервала. После обновления используются только завершённые интервалы. Прошлые данные не пересчитаны. Точное время перехода не указано. 16 декабря рассматриваем отдельно.</p>
+<div class="scroll"><table id="rd"></table></div><p>Доли правильного знака, обратного знака и нейтральных ответов посчитаны среди минут с движением. Пропуски считаются по целым сериям. В последних двух строках сопоставлены 28 общих монет. Одновременное изменение RD и качества прогноза ещё не доказывает единственную причину.</p><p>Проверка шага цены по справочнику Bybit от 18 декабря изменила 200 из 138 088 сопоставимых декабрьских меток. На 28 общих монетах Macro-F1 авторезерва со справочным шагом упал с 0,505 до 0,329. Это отдельная проверка чувствительности. Справочник не подтверждает прошлые шаги цены. Основные таблицы используют прежнюю разметку для сопоставимости.</p></section>
+<section><div class="row"><h2>Все модели · итог в USDT</h2><span id="sample" class="muted"></span></div><div class="scroll"><table id="rank"></table></div>
+<small>Выберите строку для разбора модели. Нажмите на заголовок для сортировки. Звёздочка означает пересечение проверки с обучением или настройкой. Прочерк означает отсутствие закрытых сделок.</small></section>
+<section><h2>Одна модель на разных периодах · итог в USDT</h2><div class="scroll"><table id="calendar"></table></div><small>Срезы пересекаются и начинаются без позиций. Складывать их итоги нельзя. Данные за ноябрь недоступны.</small></section>
+<details><summary>Как устроена проверка</summary><p>Прежний фильтр сравнивает оценку движения за три часа с расходами около 0,16%. Адаптивный вариант добавляет 0,02 процентного пункта в боковике и 0,05 при всплеске волатильности. В тренде действует порог окупаемости. Учитываются также результаты последнего часа.</p>
+<p>Для каждой модели отдельно обучается гребневая регрессия на известных результатах трёх последних часов. Учитываются режим, волатильность, цена, объём, направление и прежняя оценка. Когда собрано 40 наблюдений из 10 разных минут, допускаются сделки с положительной прогнозной прибылью после затрат. Пример доступен после получения цены выхода.</p>
+<p>Переменный размер от 25 до 100 USDT зависит от оценки движения исходной модели относительно расходов. У остальных вариантов размер входа равен 100 USDT. Вход на открытии t+2 и выход на t+12. Комиссия 0,06% и проскальзывание 0,02% от каждой стороны. Сделки по одному инструменту не пересекаются. Общего лимита капитала нет. Финансирование и ликвидации не учитываются.</p>
+<p>Июль и сентябрь предшествуют обучению базовых моделей. 14–16 декабря использованы в dec20. Пилот и shadow17 обучены 17 декабря. Для воспроизведения 18 декабря взяты снимки локальной записи до 21:45 МСК. Анна появилась позже. Онлайн-счета ведутся отдельно.</p></details>
+<script>
+const days=__periods__,models=__names__,rows=__rows__,points=__points__,diag=__diagnostic__
+const names={raw:'Исходная',eco:'Прежний фильтр',adaptive:'Адаптивный порог',profit:'ML прибыли',scaled:'Размер позиции'},kinds=Object.keys(names)
+const colors=['#b3b0ff','#99bedc','#ffc27e','#56e4bd','#f2a0c9']
+const $=i=>document.getElementById(i),fmt=(x,n=0)=>x==null?'—':x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n}),pct=x=>x==null?'—':fmt(100*x,1)+'%',delta=(x,n=0,sign=1)=>x==null?'—':'<span class="'+(x*sign>0?'good':x*sign<0?'bad':'')+'">'+(x>0?'+':'')+fmt(x,n)+'</span>'
+const options=(id,entries)=>$(id).replaceChildren(...Object.entries(entries).map(([v,n])=>new Option(n,v)))
+
+options('period',days);$('period').value='dec16plus'
+options('time',{july:'Июль · дни',sep:'Сентябрь · дни',oct:'Октябрь · дни',dec:'13–17 декабря · часы',live_trade:'18 декабря · часы'})
+let key='regime_side',sort='profit',direction=-1
+function table(id,head,body,keys=[]){
+ $(id).innerHTML='<thead><tr>'+head.map((x,i)=>'<th data-i="'+i+'">'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map((row,i)=>'<tr data-key="'+(keys[i]||'')+'" class="'+(keys[i]===key?'selected':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody>'
+}
+function timeline(){
+ const part=$('time').value,list=points.filter(r=>r.part===part&&r.model===key),hour=part==='dec'||part==='live_trade',step=hour?3600000:86400000
+ const ts=r=>Date.parse(r.utc.replace(' ','T')),start=Math.min(...list.map(ts)),end=Math.max(...list.map(ts))
+ for(const [id,k] of [['flips','false_1000'],['misses','miss_rate']]){
+ const pc=id==='misses',usable=r=>pc?r.events:r.pairs,v=r=>r[k]*(pc?100:1),max=pc?100:Math.ceil(Math.max(1,...list.map(v))/20)*20
+ if(!list.some(usable)){$(id).innerHTML='<p>Нет наблюдений для расчёта</p>';continue}
+ let svg='<svg viewBox="0 0 540 225" role="img" aria-label="'+(pc?'Пропущенные движения':'Ложные смены')+'">'
+ for(let i=0;i<5;i++){let y=186-i*42;svg+='<path stroke="#334359" d="M43 '+y+'H520"/><text y="'+(y+4)+'" x="35" text-anchor="end" fill="#aec1d6" font-size="12">'+fmt(max*i/4)+'</text>'}
+ for(const [i,kind] of kinds.slice(0,4).entries()){
+ let color=colors[i],prev
+ for(const x of list.filter(r=>r.kind===kind)){
+ if(!usable(x)){prev=null;continue}
+ let xx=43+(ts(x)-start)/Math.max(1,end-start)*477,yy=186-168*v(x)/max
+ if(prev&&ts(x)-prev.t===step)svg+='<path stroke="'+color+'" stroke-width="2" fill="none" d="M'+prev.x+' '+prev.y+' L'+xx+' '+yy+'"/>'
+ svg+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(kind==='eco'?2.8:4)+'" fill="'+color+'"><title>'+names[kind]+' · '+x.utc.slice(0,16)+' UTC · '+fmt(v(x),1)+'</title></circle>';prev={t:ts(x),x:xx,y:yy}
+ }}
+ for(let i=0;i<3;i++){let dt=new Date(start+Math.round((end-start)/step*i/2)*step).toISOString();svg+='<text x="'+(43+i*238.5)+'" text-anchor="'+['start','middle','end'][i]+'" y="211" fill="#aec1d6" font-size="12">'+dt.slice(8,10)+'.'+dt.slice(5,7)+(hour?' '+dt.slice(11,16):'')+'</text>'}
+ $(id).innerHTML=svg+'</svg>'
+ }}
+$('legend').innerHTML=kinds.slice(0,4).map((k,i)=>'<span style="color:'+colors[i]+'">● '+(i===0?'Исходная и размер позиции':names[k])+'</span>').join('')
+function december(){
+ let header=['Период','Окон','С RD, F1','Без RD, F1','Авторезерв, F1','Верный знак','Обратный знак','Нейтрально','Пропуски серий']
+ table('rd',header,['dec13_15','dec16','dec17','dec13_15_matched','dec17_matched'].map(p=>{
+ const get=k=>diag.find(v=>v.period===p&&v.model===k),r=get('automatic')
+ return [days[p],fmt(r.n),fmt(get('V97_RD').macro_f1,4),fmt(get('V97_clean').macro_f1,4),fmt(r.macro_f1,4),pct(r.hit_on_moves),pct(r.wrong_on_moves),pct(r.neutral_on_moves),pct(r.miss_rate)]}))
+}
+function render(){
+ const p=$('period').value,block=rows.filter(x=>x.period===p),ref=$('base').value
+ if(!block.some(x=>x.model===key))key='regime_side'
+ const available=Object.fromEntries(Object.entries(models).filter(([k])=>block.some(x=>x.model===k)))
+ options('model',available);$('model').value=key
+ const group=block.filter(x=>x.model===key),values=kinds.map(k=>group.find(x=>x.kind===k)),b=values.find(x=>x.kind===ref)
+ $('n').textContent=fmt(b.n)+' окон · движений '+fmt(b.events)
+ $('sample').textContent=Object.keys(available).length+' моделей · '+days[p]
+ $('tiles').innerHTML=values.map((r,i)=>'<div class="tile" style="border-top-color:'+colors[i]+'"><div>'+names[r.kind]+'</div><strong>'+(r.trades?fmt(r.net,2):'—')+'</strong><span>Закрыто '+fmt(r.trades)+(r.kind===ref?' · контроль':r.trades&&b.trades?' · Δ '+delta(r.net-b.net,2):'')+'</span></div>').join('')
+ $('notice').textContent=(p.startsWith('dec18')?'Короткая запись с перерывами. Без закрытых позиций прибыль оценить нельзя. ':p==='dec16'||p==='dec16plus'?'Обновление RD произошло 16 декабря. Час перехода неизвестен. ':'')+(b.overlap?'Есть пересечение с обучением или настройкой. ':'')+'Изменения рассчитаны относительно варианта «'+names[ref]+'».'
+ table('deals',['Вариант','Сигналы','Закрыто','В плюс','Без выхода','Средний вход','Расходы','Итого','На 100 USDT','Просадка'],values.map(r=>[names[r.kind],fmt(r.signals),fmt(r.trades),fmt(r.wins),fmt(r.unpriced),fmt(r.mean_size,2),fmt(r.costs,2),r.trades?fmt(r.net,2):'—',fmt(r.per100,3),fmt(r.drawdown,2)]))
+ let size=values[4]
+ $('matched').textContent=size.trades?'При переменном размере итог '+fmt(size.net,2)+' USDT. При тех же входах по '+fmt(size.mean_size,2)+' USDT каждый итог составил бы '+fmt(size.equal_size_net,2)+' USDT. Эффект выбора размера '+fmt(size.size_gain,2)+' USDT.':'Для сравнения объёмов нет закрытых сделок.'
+ table('mistakes',['Вариант','Macro-F1','Ложные','Δ ложных','На 1 тыс.','Пропущено','Δ пропусков','Доля пропусков','Нет истории¹'],values.map(r=>[names[r.kind],fmt(r.macro_f1,4),fmt(r.false),delta(r.false-b.false,0,-1),fmt(r.false_1000,1),fmt(r.missed),delta(r.missed-b.missed,0,-1),pct(r.miss_rate),fmt(r.warmup)]))
+ const val=r=>r?.trades?r.net:null
+ let rating=Object.keys(available).map(k=>{
+ let m=block.filter(r=>r.model===k)
+ return {k,name:models[k]+(m[0].overlap?' *':''),...Object.fromEntries(m.map(r=>[r.kind,val(r)])),gain:m.find(r=>r.kind==='scaled').size_gain}
+ })
+ rating.sort((a,b)=>a[sort]==null?1:b[sort]==null?-1:direction*(sort==='name'?a.name.localeCompare(b.name):a[sort]-b[sort]))
+ const heads={name:'Модель',...names,gain:'Эффект размера'}
+ table('rank',Object.entries(heads).map(([k,n])=>n+(sort===k?(direction>0?' ↑':' ↓'):'')),rating.map(r=>[r.name,...kinds.map(k=>fmt(r[k],2)),delta(r.gain,2)]),rating.map(x=>x.k))
+ const seq=Object.keys(days).map(d=>rows.filter(r=>r.model===key&&r.period===d)).filter(m=>m.length)
+ table('calendar',['Период',...Object.values(names),'Эффект размера'],seq.map(m=>[days[m[0].period]+(m[0].overlap?' *':''),...kinds.map(k=>fmt(val(m.find(x=>x.kind===k)),2)),delta(m.find(x=>x.kind==='scaled').size_gain,2)]))
+ timeline()
+}
+$('model').onchange=e=>{key=e.target.value;render()}
+$('period').onchange=()=>{let p=$('period').value;$('time').value=p.startsWith('dec18')?'live_trade':p.startsWith('dec')?'dec':p;render()}
+$('rank').onclick=e=>{let k=['name',...kinds,'gain'][e.target.dataset.i],row=e.target.closest('tr')?.dataset.key;if(k){direction=k===sort?-direction:-1;sort=k;render()}else if(row){key=row;render();$('period').scrollIntoView({block:'center'})}}
+$('time').onchange=timeline;$('base').onchange=render;december();$('period').onchange()
+</script></html>

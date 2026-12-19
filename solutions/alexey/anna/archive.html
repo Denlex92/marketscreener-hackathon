@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketScreener · Архив сравнения</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1410px;padding:3vw;background:#f4f6fb;color:#142540;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.tiles{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(24px,3vw,40px);margin:5px 0 16px;letter-spacing:-.04em}small,p{color:#50637d}b{color:#365bbb}a{color:#315aca}
+select,button{color:inherit;background:white;border-radius:9px;padding:10px 12px;border:1px solid #d5deeb;font:inherit;cursor:pointer}
+.tiles{margin:16px 0}.tiles div{flex:1;min-width:170px;padding:17px 20px;background:#152947;border-radius:14px;color:#bfd0ef}.tiles strong{display:block;color:white;font-size:23px}
+.panel{overflow:auto;background:white;border-radius:14px;max-height:68vh;border:1px solid #dee5ee}
+table{width:100%;border-spacing:0;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:11px 12px;border-bottom:1px solid #e8ecf1}
+th{cursor:pointer;position:sticky;top:0;background:#e5ebf5;color:#485c77;font-size:13px;z-index:2}th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:#fff;z-index:1}
+th:first-child{z-index:3;background:#e5ebf5}tr.anna td{background-color:#e7f2ff}tr:hover td{background-color:#e3f7f3}
+.pos{color:#00725e}.neg{color:#b73241}details{margin-top:20px;padding:15px;background:white;border-radius:12px}summary{cursor:pointer}
+#note{border-left:3px solid #db963f;padding-left:12px}#legend{margin-top:12px}
+</style>
+<header><b>MarketScreener / 1 мин · 2026</b><a href="http://127.0.0.1:8797/">К текущим прогнозам →</a></header>
+<h1>Сравнение на общих минутах</h1>
+<div class="row"><div><select id="task" aria-label="Задача"><option value="direction">Направление</option><option value="turn">Развороты</option></select> <select id="period" aria-label="Период"></select></div><button id="focus">Показать все модели</button></div>
+<div class="tiles" id="tiles"></div><p id="note"></p>
+<div class="panel"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<small id="legend">Синим выделены модели Анны. Звёздочка означает пересечение с обучением или настройкой. Нажмите на заголовок для сортировки. Все суммы в USDT, только виртуальные сделки.</small>
+<details open><summary>Как читать результаты</summary>
+<p>Одна строка соответствует отдельной стратегии. Macro-F1 усредняет качество трёх классов. Ложная смена — прогноз изменился при неизменной метке. Пропуск — движение без единого верного сигнала. Точность сигналов показывает долю верных среди ненулевых прогнозов.</p>
+<p>Для направления оцениваем следующие 10 минут. Для разворотов у всех одна цель в момент t, подтверждаемая через 3 минуты. Детекторы Алексея рассчитаны на t−1, поэтому здесь видно влияние запаздывания. Шаг цены для разворота берётся по первым 64 свечам непрерывного участка.</p>
+<p>Фиксированные 100 USDT на инструмент. Вход по открытию t+2, выход по открытию t+12. Комиссия 0,06% и проскальзывание 0,02% на каждую сторону. Без повторного входа до выхода. Суммы учитывают только закрытые сделки. Если нет цены выхода или объёма, позиция блокирует дальнейшие входы по инструменту в этом срезе. Просадка рассчитана по закрытиям. Общего лимита капитала нет. Срезы запускаются с нулевой позиции и могут пересекаться, складывать их нельзя.</p>
+<p>У dec20 обучение и настройка приходятся на 14–16 декабря. Модели pilot и shadow17 обучены на части или всём дне 17 декабря. За 17 декабря мало примеров. Архивный RD отличается от потока после обновления. Показатели переноса на более ранние месяцы не гарантируют будущего результата. Ноябрь в архиве отсутствует.</p></details>
+<script>
+const data=__ROWS__,periods=__PERIODS__, el=id=>document.getElementById(id)
+const titles={anna:'Анна · 43',anna_turn:'Анна · 53',stack20:'Владимир · dec20',stack_turn:'Владимир · dec20',turn:'Алексей · t−1',turn_clean:'Алексей · t−1 без RD',automatic:'Авторезерв 97 / 78',V97_RD:'Команда · 97',V97_clean:'Команда · 78 без RD',anna_gate:'Авторезерв + Анна',anna_boundary:'Резерв на границах 4ч',hybrid:'Гибрид 97 + dec20','46_RD':'Алексей · 46','46_clean':'Алексей · 35 без RD'}
+const fields={model:'Модель',macro_f1:'Macro-F1',false_1000:'Ложные / 1 тыс.',miss_rate:'Пропуск',precision:'Точность сигналов',trades:'Закрыто',net:'Итог',per_trade:'На сделку',drawdown:'Просадка',unpriced:'Без цены выхода'}
+let key='macro_f1',dir=-1,all=false
+const fmt=(x,n=0)=>x==null?'—':x.toLocaleString('ru-RU',{minimumFractionDigits:n,maximumFractionDigits:n})
+el('period').innerHTML=Object.entries(periods).map(([v,k])=>'<option value="'+v+'">'+k+'</option>').join('')
+el('period').value='oct'
+function render(){
+ let period=el('period').value,turn=el('task').value==='turn'
+ let rows=data.filter(x=>x.period===period&&x.task===el('task').value&&(turn||all||titles[x.model]))
+ let anna=rows.find(x=>x.model===(turn?'anna_turn':'anna'))
+ el('tiles').innerHTML=[['Общих окон',fmt(anna.n)],['Инструментов',anna.symbols],['Анна · Macro-F1',fmt(anna.macro_f1,4)],['Анна · закрытый итог',fmt(anna.net,2)]].map(([a,b])=>'<div>'+a+'<strong>'+b+'</strong></div>').join('')
+ el('focus').hidden=turn
+ el('focus').textContent=all?'Только основные':'Показать все модели'
+ el('note').textContent=period==='dec17'?'Малая выборка после обновления RD. Различия в тысячных не определяют победителя.':period.startsWith('dec')&&period!=='dec13'?'В этот срез входят даты обучения или настройки dec20. Это диагностическое сравнение.':'Исторический срез. Настройки зафиксированы, модели заново не обучались.'
+ el('head').innerHTML='<tr>'+Object.entries(fields).map(([k,v])=>'<th data-k="'+k+'">'+v+(key===k?(dir<0?' ↓':' ↑'):'')+'</th>').join('')+'</tr>'
+ rows.sort((a,b)=>dir*(key==='model'?a.model.localeCompare(b.model):a[key]-b[key]))
+ el('body').innerHTML=rows.map(r=>'<tr class="'+(['anna','anna_turn'].includes(r.model)?'anna':'')+'">'+Object.keys(fields).map(k=>{
+ let x=r[k],v=k==='model'?(titles[x]||x)+(r.train_overlap?' *':''):['miss_rate','precision'].includes(k)?(x==null?'—':fmt(100*x,1)+'%'):fmt(x,['trades','unpriced'].includes(k)?0:k==='macro_f1'?4:k==='per_trade'?3:2)
+ return '<td class="'+(k==='net'?(x<0?'neg':'pos'):'')+'">'+v+'</td>'}).join('')+'</tr>').join('')
+}
+el('head').onclick=e=>{let k=e.target.dataset.k;if(k){dir=k===key?-dir:-1;key=k;render()}}
+el('task').onchange=el('period').onchange=render
+el('focus').onclick=()=>{all=!all;render()}
+render()
+</script></html>
