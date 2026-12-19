@@ -62,6 +62,8 @@ class Provenance(Strict):
     availableAt: Timestamp
     receivedAt: Timestamp | None = None
     computedAt: Timestamp | None = None
+    featureWindowReadyAt: Timestamp | None = None
+    featureSource: str | None = Field(default=None, min_length=1, max_length=128, pattern=r"^\S+$")
 
 class Ready(Strict):
     rdProvenance: list[Provenance] | None = None
@@ -133,7 +135,12 @@ def normalize(batch, item, pid, now, freshness, alias=False):
                 if any(not row.windowStartTimestamp+(j+1)*MIN<=p.availableAt<=batch.generatedAt
                        for j,p in enumerate(row.rdProvenance)):
                     return stop("INVALID_PROVENANCE")
-                for p in row.rdProvenance:
+                for j,p in enumerate(row.rdProvenance):
+                    if p.featureWindowReadyAt is not None and not (
+                        row.windowStartTimestamp + (j + 1) * MIN
+                        <= p.featureWindowReadyAt <= batch.generatedAt
+                    ):
+                        return stop("INVALID_PROVENANCE")
                     if p.receivedAt is not None and p.receivedAt>p.availableAt:
                         return stop("INVALID_PROVENANCE")
                     if p.computedAt is not None and (p.computedAt>p.availableAt or

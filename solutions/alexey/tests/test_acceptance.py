@@ -86,3 +86,25 @@ def test_paper_positions():
     assert ledger([row], bars, "confirmed")[0]["closed"] == 0
     assert ledger([row], bars, "direction")[0]["closed"] == 1
     assert ledger([("S", 0, MIN, 2 * MIN, 1, 1)], bars, "direction")[0]["closed"] == 0
+
+
+@pytest.mark.parametrize("change,expected", [
+    ({}, "OK"),
+    ({"featureWindowReadyAt": NOW + 1}, "SKIPPED"),
+    ({"featureWindowReadyAt": 1}, "SKIPPED"),
+    ({"featureSource": " "}, "SKIPPED"),
+    ({"unverifiedExtra": True}, "SKIPPED"),
+])
+def test_feature_window_metadata(tmp_path, change, expected):
+    packet = ready()
+    points = packet["items"][0]["rdProvenance"]
+    for point in points:
+        point.update(featureSource="forward_candidate_monitor",
+                     featureWindowReadyAt=point["availableAt"])
+    points[-1].update(change)
+    with TestClient(create_app(db=tmp_path / "db", backup=True, current_turn=True,
+                               clock=lambda: NOW)) as client:
+        item = client.post("/v1/windows", json=packet).json()["items"][0]
+        assert item["status"] == expected
+        if expected == "SKIPPED":
+            assert not client.app.state.engine.queue.receiver.rows()
